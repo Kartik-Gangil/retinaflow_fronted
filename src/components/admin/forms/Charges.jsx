@@ -58,7 +58,7 @@ export default function Charges({onClose, onRefresh})
 
 
     return(<div style={{width:'100%',height:'100vh',display:'flex',justifyContent:'center',alignItems:'center'}}>
-         <div style={{width:500, height:'auto',background:'#f7f1e3',margin:10,padding:10,borderRadius:10}}>
+         <div style={{width:500, height:'auto',background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)',margin:10,padding:10,borderRadius:10}}>
 
            <div class="mb-3">
                 <label className="form-label ms-2 fw-bold">Particular</label>

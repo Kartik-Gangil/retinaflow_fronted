@@ -61,7 +61,7 @@ export default function DisplayDoctor()
     return (
       <>
         <div style={{ width: '100%' }}>
-          <div style={{ width: '100%', background: '#f7f1e3', padding: 10, borderRadius: 10 }}>
+          <div style={{ width: '100%', background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', padding: 10, borderRadius: 10 }}>
 
             <div className="row">
               <div className="col-lg-6 col-xs-12 mb-3">
@@ -268,7 +268,7 @@ export default function DisplayDoctor()
       <Header />
     </div>*/}
 
-     <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Show Doctor</h1>
+     <h1 className="fw-bold m-2 p-2" style={{}}>Show Doctor</h1>
 
     <div className="table-responsive">
       <table className="table table-bordered table-sm">

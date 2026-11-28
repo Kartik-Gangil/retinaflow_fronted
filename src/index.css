@@ -1,8 +1,2 @@
-body {
-    zoom: 0.9;
-}
-
-.modal {
-    zoom: 1.1 !important; /* Fix mouse events */
-    transform: scale(1) !important; /* Extra safety */
-}
+/* App-wide tweaks. Design tokens and component styles live in styles/theme.css. */
+#root { min-height: 100vh; }

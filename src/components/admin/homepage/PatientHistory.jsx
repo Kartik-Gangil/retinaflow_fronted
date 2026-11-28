@@ -212,8 +212,8 @@ export default function PatientHistory({ onRefresh })
 
   return (<div>
     {/* <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', textAlign: 'center', fontWeight: 'bold' }}>
-      <div style={{ width: '120px', border: '1px solid', borderRadius: 5, background: 'lightgrey' }}>Gonioscopy</div>
-      <div style={{ width: '120px', border: '1px solid', borderRadius: 5, margin: 10, background: 'lightgrey' }}>Retinoscopy</div>
+      <div style={{ width: '120px', border: '1px solid', borderRadius: 5, background: '#fff' }}>Gonioscopy</div>
+      <div style={{ width: '120px', border: '1px solid', borderRadius: 5, margin: 10, background: '#fff' }}>Retinoscopy</div>
     </div>  */}
 
 
@@ -287,7 +287,7 @@ export default function PatientHistory({ onRefresh })
 
 
       {/* these are the date tabs which is used to see different appointment data in the table */}
-      <div className="hide-scrollbar " style={{ overflowX: 'auto', whiteSpace: 'nowrap', padding: '0px 0', background: '#f5f5f5', borderRadius: 6, marginBottom: '8px', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+      <div className="hide-scrollbar " style={{ overflowX: 'auto', whiteSpace: 'nowrap', padding: '0px 0', background: '#f1f3f8', borderRadius: 6, marginBottom: '8px', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
         <ul className="nav nav-tabs mb-0" style={{ flexWrap: 'nowrap', borderBottom: 'none', minWidth: 'max-content' }}>
           {vision.map((rec, i) => (
@@ -398,7 +398,7 @@ export default function PatientHistory({ onRefresh })
       </div>
 
       {/* these are the date tabs which is used to see different appointment data in the table */}
-      <div className="hide-scrollbar noPrint" style={{ overflowX: 'auto', whiteSpace: 'nowrap', padding: '0px 0', background: '#f5f5f5', borderRadius: 6, marginBottom: '8px', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+      <div className="hide-scrollbar noPrint" style={{ overflowX: 'auto', whiteSpace: 'nowrap', padding: '0px 0', background: '#f1f3f8', borderRadius: 6, marginBottom: '8px', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
         <ul className="nav nav-tabs mb-0" style={{ flexWrap: 'nowrap', borderBottom: 'none', minWidth: 'max-content' }}>
           {dates.map((rec, i) => (
@@ -549,7 +549,7 @@ export default function PatientHistory({ onRefresh })
 
 
     {/*
-    <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "lightgrey", height: "27px" }} >
+    <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, height: "27px" }} >
       <h3 className="fs-6 fw-bold m-0">Anterior</h3>
       <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }} onClick={() => openDialog("Anterior")}>
         <img src="/images/pencil.png" alt="edit" style={{ width: 17 }} />
@@ -690,7 +690,7 @@ export default function PatientHistory({ onRefresh })
 
 
 
-    <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "lightgrey", height: "27px" }} >
+    <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, height: "27px" }} >
 
       <h3 className="fs-5 fw-bold m-0">Posterior</h3>
       <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }} onClick={() => openDialog("Posterior")}>

@@ -90,13 +90,12 @@ export default function DashBoard()
 
   return (
     <div>
-      <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center' }} >
-
-        <button className="btn p-0 border-0 bg-transparent" style={{ position: "absolute", left: "6px", fontSize: 18, marginRight: 10, fontWeight: 600 }} onClick={() => navigate('/maindashboard')} >
-          Back
+      <div className="rf-section-bar noPrint">
+        <button className="btn btn-sm btn-light position-absolute" style={{ left: 12 }} onClick={() => navigate('/maindashboard')}>
+          <i className="bi bi-arrow-left me-1"></i> Back
         </button>
-
-        Doctor Examination
+        <span>Doctor examination</span>
+        {status && <span className="rf-pill rf-tone-indigo position-absolute d-none d-md-inline-flex" style={{ right: 12 }}>{status}</span>}
       </div>
 
       <div className="print-only">
@@ -104,9 +103,10 @@ export default function DashBoard()
       </div>
 
 
-      <div className="px-3">
+      <div className="px-3 pt-3">
 
-        <div className="row mb-2 mt-2">
+        <div className="rf-panel px-3 pt-3 pb-1 mb-3">
+        <div className="row g-2 mb-2">
           <div className="col-xs-12 col-lg-2">
             <div className="input-group input-group-sm">
               <span className="input-group-text">Appointment No:</span>
@@ -160,7 +160,7 @@ export default function DashBoard()
         </div>
 
 
-        <div id="printArea" className="row mb-3 mt-3">
+        <div id="printArea" className="row g-2 mb-2">
 
           <div className="col-xs-12 col-lg-2">
             <div className="input-group input-group-sm">
@@ -221,8 +221,10 @@ export default function DashBoard()
 
 
 
+        </div>
+
         {/* Components in 3 columns */}
-        <div className="row">
+        <div className="row g-3">
 
           <div className="col-lg-4 col-sm-12">
             <DoctorConcern onRefresh={refreshDashboard} />

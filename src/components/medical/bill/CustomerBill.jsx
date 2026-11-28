@@ -219,7 +219,7 @@ export default function CustomerBill()
         <Header />
       </div>
 
-      <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: "flex", alignItems: "center", justifyContent: "center", height: "20" }}>
+      <div style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, width: "100%", fontWeight: "bold", display: "flex", alignItems: "center", justifyContent: "center", height: "20" }}>
         Customer Bill
       </div>
 
@@ -355,14 +355,14 @@ export default function CustomerBill()
 
 
           {mode == 'edit' ? <div className="row">
-            <div className="col-lg-4 noPrint" style={{ display: "flex", alignItems: "center", justifyContent: "center", }} >
+            <div className="col-lg-4 noPrint" style={{ display: "flex", alignItems: "center", justifyContent: "center" }} >
               <button onClick={handleUpdate} type="button" className="btn btn-primary noPrint">
                 Update
               </button>
             </div>
 
             <div className="col-lg-4 noPrint"
-              style={{ display: "flex", alignItems: "center", justifyContent: "center", }}>
+              style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
               <button onClick={handleDelete} type="button" className="btn btn-primary noPrint">
                 Delete
               </button>
@@ -377,14 +377,14 @@ export default function CustomerBill()
           </div> :
 
             <div className="row">
-              <div className="col-lg-4 noPrint" style={{ display: "flex", alignItems: "center", justifyContent: "center", }} >
+              <div className="col-lg-4 noPrint" style={{ display: "flex", alignItems: "center", justifyContent: "center" }} >
                 <button onClick={handleSave} type="button" className="btn btn-primary noPrint">
                   Save
                 </button>
               </div>
 
               <div className="col-lg-4 noPrint"
-                style={{ display: "flex", alignItems: "center", justifyContent: "center", }}>
+                style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <button onClick={resetData} type="button" className="btn btn-primary noPrint">
                   Cancel
                 </button>

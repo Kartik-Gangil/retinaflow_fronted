@@ -42,7 +42,7 @@ export default function ShowBill()
             <Header/>
         </div>
 
-        <div style={{ background: "lightgrey", textAlign: 'center', width: "100%", height: '30px', fontWeight: "bold", fontSize: 20 }}>
+        <div style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, textAlign: 'center', width: "100%", height: '30px', fontWeight: "bold", fontSize: 20 }}>
 
                <div>Show Bill</div>
          </div>

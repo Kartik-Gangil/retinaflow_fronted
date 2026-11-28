@@ -68,7 +68,7 @@ export default function ShowAllAppoint()
                 <Header />
             </div> */}
 
-            <div style={{ background: "lightgrey", textAlign: 'center', width: "100%", height: '50px', fontWeight: "bold", fontSize: 20, margin:2,padding:2 }} >
+            <div style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, textAlign: 'center', width: "100%", height: '50px', fontWeight: "bold", fontSize: 20, margin:2,padding:2 }} >
 
                 <div className='mx-2 my-0  row align-items-center '>
                     <div className='col-3'>
@@ -81,13 +81,13 @@ export default function ShowAllAppoint()
                         </select>
                     </div>
 
-                    <div className='col-6' style={{fontFamily:'Newsreader',fontSize:34}}>
+                    <div className='col-6' style={{fontSize:24, fontWeight:700}}>
                         Total Appointment
                     </div>
 
                     <div className='col-3'>
                         {/* <TextSearchbar /> */}
-                        <div style={{ display: 'flex', alignItems: 'center', background: "lightgrey", borderRadius: 25, margin: 0 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 25, margin: 0 }}>
 
                             <i className="bi bi-search fs-4 ms-4" ></i>
                             <input type="text" value={searchKey} onChange={(e) => {

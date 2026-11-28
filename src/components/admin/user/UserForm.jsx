@@ -77,7 +77,7 @@ export default function UserForm()
         </div>
 
         <div style={{ width: '100%', height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <div style={{ width: 700, height: 'auto', background: '#f7f1e3', margin: 10, padding: 10, borderRadius: 10 }}>
+            <div style={{ width: 700, height: 'auto', background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', margin: 10, padding: 10, borderRadius: 10 }}>
 
                  <div className="row">
                     <div className="col-lg-6 col-xs-12 mb-3 d-flex flex-column">

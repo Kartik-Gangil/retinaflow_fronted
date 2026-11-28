@@ -1,6 +1,5 @@
 import RegistrationFrom from "../appointment/RegistrationFrom";
 import BookAppoint from "../appointment/BookAppoint";
-import Header from "../homepage/Header";
 import { useContext, useEffect, useState } from "react";
 import MainContext from "../../../context/MainContext";
 import { useNavigate } from "react-router-dom";
@@ -11,7 +10,7 @@ export default function MainDashboard()
 {
   const { getAllTodayAppointments, getAppointmentCount, changeStatus, getPatientBranch, PatientBranch, getDoctorsDetail } = useContext(MainContext)
   const navigate = useNavigate()
-  const [doctorId, setDoctorId] = useState(localStorage.getItem('doctorId'))
+  const [doctorId] = useState(localStorage.getItem('doctorId'))
   const [deptCounts, setDeptCounts] = useState({});
   const [hasMore, setHasMore] = useState();
   const [allTodayAppointments, setallTodayAppointments] = useState([]);
@@ -134,15 +133,21 @@ export default function MainDashboard()
       <div>
 
         <div className="modal show d-flex" tabIndex="-1">
-          <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: 600, width: "92%", minHeight: 100 }} >
-            <div className="modal-content" style={{ minHeight: 400, height: 500 }}>
-              <div className="modal-header">
-                <button onClick={() => setModalPage("registration")} className="btn btn-warning btn-sm m-1"> Registration </button>
-                <button onClick={() => setModalPage("bookappoint")} className="btn btn-warning btn-sm m-1">BookAppointment</button>
-                <button type="button" className="btn-close" onClick={closeDialog}></button>
+          <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: 640, width: "92%" }} >
+            <div className="modal-content" style={{ height: "min(620px, 88vh)" }}>
+              <div className="modal-header gap-2">
+                <div className="btn-group" role="group">
+                  <button onClick={() => setModalPage("registration")} className={`btn btn-sm ${modalPage === "registration" ? "btn-primary" : "btn-light"}`}>
+                    <i className="bi bi-person-plus me-1"></i> New patient
+                  </button>
+                  <button onClick={() => setModalPage("bookappoint")} className={`btn btn-sm ${modalPage === "bookappoint" ? "btn-primary" : "btn-light"}`}>
+                    <i className="bi bi-calendar-plus me-1"></i> Book appointment
+                  </button>
+                </div>
+                <button type="button" className="btn-close ms-auto" onClick={closeDialog}></button>
               </div>
 
-              <div className="modal-body overflow-auto" style={{ height: 400 }}>
+              <div className="modal-body overflow-auto">
                 {showPage(modalPage)}
               </div>
 
@@ -155,68 +160,93 @@ export default function MainDashboard()
     );
   };
 
+  const departments = [
+    { key: "Reception", label: "Reception", icon: "bi-door-open", tone: "rf-tone-slate" },
+    { key: "Refraction", label: "Refraction", icon: "bi-eyeglasses", tone: "rf-tone-cyan" },
+    { key: "Consultation", label: "Consultation", icon: "bi-clipboard2-pulse", tone: "rf-tone-indigo" },
+    { key: "Investigation", label: "Investigation", icon: "bi-search", tone: "rf-tone-violet" },
+    { key: "Pharmacy", label: "Pharmacy", icon: "bi-capsule", tone: "rf-tone-green" },
+    { key: "Optical", label: "Optical", icon: "bi-eye", tone: "rf-tone-sky" },
+    { key: "Councelling", label: "Counselling", icon: "bi-chat-heart", tone: "rf-tone-pink" },
+    { key: "Miscellaneous", label: "Miscellaneous", icon: "bi-three-dots", tone: "rf-tone-amber" },
+  ];
+
+  const statusTone = {
+    Reception: "rf-tone-slate", Refraction: "rf-tone-cyan", Consultation: "rf-tone-indigo",
+    Investigation: "rf-tone-violet", Pharmacy: "rf-tone-green", Optical: "rf-tone-sky",
+    Counselling: "rf-tone-pink", Miscellaneous: "rf-tone-amber",
+  };
+
+  const today = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
   return (<div>
 
-   {/* <div>
-      <Header />
-    </div>  */}
+    <div className="rf-page-header">
+      <div>
+        <h1 className="rf-page-title">Patient dashboard</h1>
+        <p className="rf-page-sub">Today&apos;s queue across every department · {today}</p>
+      </div>
+      <div className="rf-toolbar">
+        <select className="form-select" style={{ width: 200 }} value={city} onChange={e => setCity(e.target.value)}>
+          <option value="Select-Branch">All branches</option>
+          {PatientBranch.map((Patient, i) => {
+            return (<option key={i} value={Patient.Branch} >{Patient.Branch}</option>)
+          }
+          )}
+        </select>
+        <button onClick={() => openDialog()} className="btn btn-primary">
+          <i className="bi bi-plus-lg me-1"></i> Register / Book
+        </button>
+      </div>
+    </div>
 
-
-    <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Patient Dashboard</h1>
-
-
-
-    <div className="p-3 bg-light">
-      <div className="d-flex flex-wrap mb-3">
-        <button className="btn btn-secondary btn-sm m-1">Reception [{deptCounts.Reception ? deptCounts?.Reception : 0}]</button>
-        <button className="btn btn-secondary btn-sm m-1">Refraction [{deptCounts.Refraction ? deptCounts?.Refraction : 0}]</button>
-        <button className="btn btn-secondary btn-sm m-1">Consultation [{deptCounts.Consultation ? deptCounts?.Consultation : 0}]</button>
-        <button className="btn btn-secondary btn-sm m-1">Investigation [{deptCounts.Investigation ? deptCounts?.Investigation : 0}]</button>
-        <button className="btn btn-secondary btn-sm m-1">Pharmacy [{deptCounts.Pharmacy ? deptCounts?.Pharmacy : 0}]</button>
-        <button className="btn btn-secondary btn-sm m-1">Optical [{deptCounts.Optical ? deptCounts?.Optical : 0}]</button>
-        <button className="btn btn-secondary btn-sm m-1">Councelling [{deptCounts.Councelling ? deptCounts?.Councelling : 0}]</button>
-        <button className="btn btn-secondary btn-sm m-1">Miscellaneous [{deptCounts.Miscellaneous ? deptCounts?.Miscellaneous : 0}]</button>
-
-        <button onClick={() => openDialog()} className="btn btn-warning btn-sm m-1"> Registration / Book Appointment </button>
-        <div style={{ marginLeft: 5 }}>
-          <select className="form-select" onClick={e => setCity(e.target.value)}>
-            <option value="Select-Branch">-Select-Branch-</option>
-            {PatientBranch.map((Patient, i) => {
-              return (<option key={i} value={Patient.Branch} >{Patient.Branch}</option>)
-            }
-            )}
-
-          </select>
+    <div className="rf-stat-grid">
+      {departments.map((d) => (
+        <div className="rf-stat" key={d.key}>
+          <span className={`rf-stat-icon ${d.tone}`}><i className={`bi ${d.icon}`}></i></span>
+          <div>
+            <div className="rf-stat-label">{d.label}</div>
+            <div className="rf-stat-value">{deptCounts?.[d.key] ? deptCounts[d.key] : 0}</div>
+          </div>
         </div>
+      ))}
+    </div>
 
-        {renderModal()}
+    {renderModal()}
+
+    <div className="rf-panel">
+      <div className="rf-panel-header">
+        <div>
+          <h2 className="rf-panel-title">Today&apos;s appointments</h2>
+          <div className="text-muted small">{allTodayAppointments.length} patient{allTodayAppointments.length === 1 ? "" : "s"} in queue</div>
+        </div>
+        <button className="btn btn-light btn-sm" onClick={refreshDashboard}>
+          <i className="bi bi-arrow-clockwise me-1"></i> Refresh
+        </button>
       </div>
 
-
-      <div id="scrollableDiv" className="table-responsive" style={{ height: "70vh", overflow: "auto" }}>
+      <div id="scrollableDiv" className="table-responsive" style={{ maxHeight: "calc(100vh - 360px)", minHeight: 280, overflow: "auto" }}>
         <InfiniteScroll
           dataLength={allTodayAppointments.length}
           next={fetchMoreData}
           hasMore={hasMore}
-          loader={<h6 className="text-center p-2">Loading more...</h6>}
+          loader={<div className="text-center text-muted small p-3">Loading more…</div>}
           scrollableTarget="scrollableDiv"
-          endMessage={<p className="text-center text-muted">No more data to load</p>}
+          endMessage={allTodayAppointments.length > 0 ? <p className="text-center text-muted small py-3 mb-0">You&apos;re all caught up</p> : null}
         >
 
-          <table className="table table-bordered table-sm">
-            <thead className="table-secondary">
+          <table className="table table-hover">
+            <thead>
               <tr>
-                <th className="text-center">Seq</th>
-                <th className="text-center">MRD ID</th>
-                <th className="text-center">Patient Name</th>
-                <th className="text-center">Status</th>
-                <th className="text-center">Sex/Age</th>
-                <th className="text-center">Appointment Id</th>
-                <th className="text-center">Date</th>
-                <th className="text-center">Time</th>
-                <th className="text-center">Contact</th>
-                {/* <th className="text-center">Doctor</th> */}
-                <th className="text-center">Action</th>
+                <th>#</th>
+                <th>Patient</th>
+                <th>MRD ID</th>
+                <th>Sex / Age</th>
+                <th>Time</th>
+                <th>Contact</th>
+                <th>Appointment</th>
+                <th style={{ width: 190 }}>Department</th>
+                <th className="text-end">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -226,11 +256,25 @@ export default function MainDashboard()
                   allTodayAppointments.map((item, i) => {
 
                     return (<tr key={i}>
-                      <td className="text-center">{i + 1}</td>
-                      <td className="text-center">{item?.P_id}</td>
-                      <td className="text-center">{item?.patient?.FullName}</td>
-                      <td className="text-center">
-                        <select className="form-select" value={item?.status} onChange={e => handleStatusChange(item.id, e.target.value)}>
+                      <td className="text-muted">{i + 1}</td>
+                      <td>
+                        <div className="d-flex align-items-center gap-2">
+                          <span className={`rf-avatar ${statusTone[item?.status] || "rf-tone-slate"}`} style={{ width: 30, height: 30, background: undefined, fontSize: "0.72rem" }}>
+                            {(item?.patient?.FullName || "?").split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase()}
+                          </span>
+                          <div>
+                            <div className="fw-semibold">{item?.patient?.FullName}</div>
+                            <div className="text-muted small">{new Date(item?.Appointment_date).toLocaleDateString()}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span className="rf-mono">{item?.P_id}</span></td>
+                      <td>{item?.patient?.Gender} · {item?.patient?.Age}</td>
+                      <td>{item?.Time}</td>
+                      <td>{item?.patient?.Phone}</td>
+                      <td><span className="rf-mono">{item?.id?.slice(-8)}</span></td>
+                      <td>
+                        <select className="form-select form-select-sm" value={item?.status} onChange={e => handleStatusChange(item.id, e.target.value)}>
                           <option value="Reception">Reception</option>
                           <option value='Refraction'>Refraction</option>
                           <option value="Consultation">Consultation</option>
@@ -241,14 +285,10 @@ export default function MainDashboard()
                           <option value='Miscellaneous'>Miscellaneous</option>
                         </select>
                       </td>
-                      <td className="text-center">{item?.patient?.Gender}/{item?.patient?.Age}</td>
-                      <td className="text-center">{item?.id}</td>
-                      <td className="text-center">{new Date(item?.Appointment_date).toLocaleDateString()}</td>
-                      <td className="text-center">{item?.Time}</td>
-                      <td className="text-center">{item?.patient?.Phone}</td>
-                      {/* <td className="text-center">{item.doctor.FullName} </td> */}
-                      <td className="text-center">
-                        <button onClick={() => navigate(`/dashboard/${item.P_id}/${item.id}`)} className="bg-primary px-3 text-uppercase text-white rounded border border-0">View</button>
+                      <td className="text-end">
+                        <button onClick={() => navigate(`/dashboard/${item.P_id}/${item.id}`)} className="btn btn-sm btn-outline-primary">
+                          Open <i className="bi bi-arrow-right ms-1"></i>
+                        </button>
                       </td>
                     </tr>
                     )
@@ -257,8 +297,11 @@ export default function MainDashboard()
                 )
                   : (
                     <tr>
-                      <td colSpan="10" className="text-center">
-                        No Data Available
+                      <td colSpan="9">
+                        <div className="rf-empty">
+                          <i className="bi bi-calendar2-check"></i>
+                          No appointments yet today
+                        </div>
                       </td>
                     </tr>
                   )
@@ -267,10 +310,7 @@ export default function MainDashboard()
           </table>
         </InfiniteScroll>
       </div>
-
-    </div >
-
-
+    </div>
 
   </div>
   );

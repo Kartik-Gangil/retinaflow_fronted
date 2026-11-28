@@ -45,7 +45,7 @@ export default function Contact() {
             <Header />
         </div>
 
-        <div style={{ background: 'lightgrey', color: 'black', width: '100%', height: 250, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', marginBottom: 40, textAlign: 'center' }}>
+        <div style={{ background: 'linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%)', borderRadius: 16, color: 'black', width: '100%', height: 250, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', marginBottom: 40, textAlign: 'center' }}>
 
             <div style={{ fontSize: '2.2rem', fontWeight: 500, letterSpacing: 1.2 }}>CONTACT US</div>
 
@@ -80,7 +80,7 @@ export default function Contact() {
 
 
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 40, marginBottom: 40 }}>
-            <div style={{ width: 500, height: 'auto', background: "#f7f1e3", padding: 10, margin: 10 }}>
+            <div style={{ width: 500, height: 'auto', background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', padding: 10, margin: 10 }}>
                 <div className="mb-3">
                     <input type="text" className="form-control" placeholder="Enter Name....." value={name} onChange={(e) => setName(e.target.value)} />
                 </div>

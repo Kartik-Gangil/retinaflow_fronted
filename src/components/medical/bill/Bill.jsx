@@ -301,7 +301,7 @@ export default function Bill()
       <Header />
     </div>
 
-    <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center', height: '20' }} >
+    <div style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center', height: '20' }} >
       Add Bill
     </div>
 

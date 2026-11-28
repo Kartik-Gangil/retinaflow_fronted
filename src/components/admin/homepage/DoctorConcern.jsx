@@ -211,7 +211,7 @@ export default function DoctorConcern({ onRefresh })
     </div>
 
 
-    <div className={`print-section ${printSection === "history" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '5px', display: 'block', }}>
+    <div className={`print-section ${printSection === "history" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '5px', display: 'block' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c8ebedff", height: "27px" }} >
 
@@ -440,7 +440,7 @@ export default function DoctorConcern({ onRefresh })
     {/*
     <div className="table-responsive mb-3" style={{ marginBottom: 10, overflowY: 'auto', display: 'block', maxHeight: "130px" }}>
 
-      <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "lightgrey", height: "27px" }} >
+      <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, height: "27px" }} >
 
         <h3 className="fs-6 fw-bold m-0">Treatment</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }} onClick={() => openDialog("Treatment")}>
@@ -477,7 +477,7 @@ export default function DoctorConcern({ onRefresh })
 
     <div className="table-responsive mb-3" style={{ marginBottom: 10, overflowY: 'auto', display: 'block', maxHeight: "130px" }}>
 
-      <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "lightgrey", height: "27px" }} >
+      <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, height: "27px" }} >
 
         <h3 className="fs-6 fw-bold m-0">Report</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }} onClick={() => openDialog("Report")}>

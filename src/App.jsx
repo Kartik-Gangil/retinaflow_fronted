@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import './App.css'
 //import Header from './components/admin/homepage/Header'
@@ -50,7 +50,7 @@ import CustomerBill from "./components/medical/bill/CustomerBill";
 import ShowBill from "./components/medical/bill/ShowBill";
 import ShowCustomerBill from "./components/medical/bill/ShowCustomerBill";
 import PrintHeader from "./components/admin/homepage/PrintHeader";
-import Dash from "./components/admin/homepage/Dash";
+import AppLayout from "./components/layout/AppLayout";
 
 
 function App() {
@@ -60,66 +60,56 @@ function App() {
       <Router>
         <ContextProvider>
           <Routes>
-            <Route element={<ShowPatientDetails />} path="/ShowPatient"></Route>
-            <Route element={<DoctorConcern />} path="/doctorconcern"></Route>
-            <Route element={<DashBoard />} path="/dashboard/:id/:Aid"></Route>
-            <Route element={<Login />} path="/"></Route>
-            <Route element={<Signup />} path="/signup"></Route>
-            <Route element={<MainDashboard />} path="/maindashboard"></Route>
-            <Route element={<NewAppoint />} path="/newappoint"></Route>
-            <Route element={<RegistrationFrom />} path="/registrationform"></Route>
-            <Route element={<BookAppoint />} path="/bookappoint"></Route>
-            <Route element={<Complaint />} path="/complaint"></Route>
-            <Route element={<History />} path="/history"></Route>
-            <Route element={<Vision />} path="/vision"></Route>
-            <Route element={<Refraction />} path="/refraction"></Route>
-            <Route element={<Anterior />} path="/anterior"></Route>
-            <Route element={<Posterior />} path="/posterior"></Route>
-            <Route element={<Diagnosis />} path="/diagnosis"></Route>
-            <Route element={<Advice />} path="/advice"></Route>
-            <Route element={<Medicine />} path="/medicine"></Route>
-            <Route element={<Report />} path="/report"></Route>
-            <Route element={<Doctor />} path="/doctor"></Route>
-            <Route element={<Charges />} path="/charge"></Route>
-            <Route element={<Payment />} path="/payment"></Route>
-            <Route element={<NewAppoint />} path="/Newappoint"></Route>
+            <Route element={<DoctorConcern />} path="/doctorconcern" />
+            <Route element={<Login />} path="/" />
+            <Route element={<Signup />} path="/signup" />
+            <Route element={<NewAppoint />} path="/newappoint" />
+            <Route element={<RegistrationFrom />} path="/registrationform" />
+            <Route element={<BookAppoint />} path="/bookappoint" />
+            <Route element={<Complaint />} path="/complaint" />
+            <Route element={<History />} path="/history" />
+            <Route element={<Vision />} path="/vision" />
+            <Route element={<Refraction />} path="/refraction" />
+            <Route element={<Anterior />} path="/anterior" />
+            <Route element={<Posterior />} path="/posterior" />
+            <Route element={<Diagnosis />} path="/diagnosis" />
+            <Route element={<Advice />} path="/advice" />
+            <Route element={<Medicine />} path="/medicine" />
+            <Route element={<Report />} path="/report" />
+            <Route element={<Doctor />} path="/doctor" />
+            <Route element={<Charges />} path="/charge" />
+            <Route element={<Payment />} path="/payment" />
+            <Route element={<NewAppoint />} path="/Newappoint" />
+            <Route element={<AnteriorIcon />} path="/anterioricon" />
+            <Route element={<PosteriorIcon />} path="/posterioricon" />
+            <Route element={<Patient />} path="/patient" />
+            <Route element={<TextSearchbar />} path="/searchbar" />
+            <Route element={<Medicine1 />} path="/med" />
+            <Route element={<Surgery />} path="/surg" />
+            <Route element={<PrintHeader />} path="/printheader" />
+            <Route element={<Contact />} path="/contact" />
 
-            <Route element={<AnteriorIcon/>} path="/anterioricon"></Route>
-            <Route element={<PosteriorIcon/>} path="/posterioricon"></Route>
-
-            <Route element={<AddDoctor/>} path="/adddoctor"></Route>
-            <Route element={<DisplayDoctor/>} path="/displaydoctor"></Route>
-            <Route element={<UserForm/>} path="/userform"></Route>
-            <Route element={<ShowUser/>} path="/showuser"></Route>
-            <Route element={<Patient/>} path="/patient"></Route>
-            
-            <Route element={<ProfilePage/>} path="/profilepage"></Route>
-            <Route element={<Contact/>} path="/contact"></Route>
-
-            <Route element={<ShowAllAppoint/>} path="/showallappoint"></Route>
-
-            <Route element={<TextSearchbar/>} path="/searchbar"></Route>
-
-            <Route element={<AddProduct/>} path="/addproduct"></Route>
-            <Route element={<AddCompany/>} path="/addcompany"></Route>
-            <Route element={<Bill/>} path="/bill"></Route>
-
-            <Route element={<ShowCompany/>} path="/showcompany"></Route>
-            <Route element={<ShowProduct/>} path="/showproduct"></Route>
-
-            <Route element={<Medicine1/>} path="/med"></Route>
-
-            <Route element={<Surgery/>} path="/surg"></Route>
-
-            <Route element={<CustomerBill/>} path="/customerbill"></Route>
-
-            <Route element={<ShowBill/>} path="/showbill"></Route>
-            <Route element={<ShowCustomerBill/>} path="/showcustomerbill"></Route>
-
-            <Route element={<PrintHeader/>} path="/printheader"></Route>
-
-            <Route element={<Dash/>} path="/dash"></Route>
-
+            {/* Authenticated app shell: sidebar + topbar */}
+            <Route element={<AppLayout />}>
+              <Route element={<ShowPatientDetails />} path="/ShowPatient" />
+              <Route element={<DashBoard />} path="/dashboard/:id/:Aid" />
+              <Route element={<MainDashboard />} path="/maindashboard" />
+              <Route element={<AddDoctor />} path="/adddoctor" />
+              <Route element={<DisplayDoctor />} path="/displaydoctor" />
+              <Route element={<UserForm />} path="/userform" />
+              <Route element={<ShowUser />} path="/showuser" />
+              <Route element={<ProfilePage />} path="/profilepage" />
+              <Route element={<ShowAllAppoint />} path="/showallappoint" />
+              <Route element={<AddProduct />} path="/addproduct" />
+              <Route element={<AddCompany />} path="/addcompany" />
+              <Route element={<Bill />} path="/bill" />
+              <Route element={<ShowCompany />} path="/showcompany" />
+              <Route element={<ShowProduct />} path="/showproduct" />
+              <Route element={<CustomerBill />} path="/customerbill" />
+              <Route element={<ShowBill />} path="/showbill" />
+              <Route element={<ShowCustomerBill />} path="/showcustomerbill" />
+              <Route element={<Navigate to="/maindashboard" replace />} path="/dash" />
+            </Route>
           </Routes>
         </ContextProvider>
       </Router>
