@@ -63,12 +63,12 @@ export default function ShowAllAppoint()
 
 
     return (
-        <div className='overflow-x-hidden'>
+        <div style={{ height: '100vh', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
            {/* <div>
                 <Header />
             </div> */}
 
-            <div style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, textAlign: 'center', width: "100%", height: '50px', fontWeight: "bold", fontSize: 20, margin:2,padding:2 }} >
+            <div style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, textAlign: 'center', width: "100%", height: '50px', fontWeight: "bold", fontSize: 20, margin:2,padding:2, flexShrink: 0 }} >
 
                 <div className='mx-2 my-0  row align-items-center '>
                     <div className='col-3'>
@@ -101,7 +101,7 @@ export default function ShowAllAppoint()
                 </div>
             </div>
 
-            <div id="scrollableDiv" className="table-responsive" style={{ height: "95vh", overflowY: "auto" , overflowX:"hidden" }}>
+            <div id="scrollableDiv" className="table-responsive" style={{ flex: 1, overflowY: "auto", overflowX: "auto", minHeight: 0 }}>
                 <InfiniteScroll
                     dataLength={allAppointments.length}
                     // dataLength={0}
