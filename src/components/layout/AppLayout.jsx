@@ -97,6 +97,8 @@ export default function AppLayout() {
   return (
     <LayoutContext.Provider value={{ inShell: true }}>
       <div className={`rf-shell ${open ? "rf-open" : ""}`}>
+        {!isExam && (
+        <>
         <aside className="rf-sidebar">
           <div className="rf-brand" onClick={() => navigate("/maindashboard")}>
             <img src={logo} alt="Retina Flow" />
@@ -136,12 +138,16 @@ export default function AppLayout() {
           </div>
         </aside>
         <div className="rf-overlay" onClick={() => setOpen(false)} />
+        </>
+        )}
 
         <div className="rf-main">
           <header className="rf-topbar">
-            <button className="rf-icon-btn rf-menu-toggle rf-reset" onClick={() => setOpen(true)} aria-label="Open menu">
-              <i className="bi bi-list"></i>
-            </button>
+            {!isExam && (
+              <button className="rf-icon-btn rf-menu-toggle rf-reset" onClick={() => setOpen(true)} aria-label="Open menu">
+                <i className="bi bi-list"></i>
+              </button>
+            )}
             <div className="d-flex flex-column">
               <span className="rf-breadcrumb">Retina Flow</span>
               <span className="rf-topbar-title">{title}</span>
