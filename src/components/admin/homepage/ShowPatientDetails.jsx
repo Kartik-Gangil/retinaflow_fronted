@@ -171,7 +171,7 @@ export default function ShowPatientDetails()
         <Header />
       </div>*/}
 
-      <div style={{ textAlign: 'center', width: "100%", height: '50px', fontWeight: "bold", fontSize: 38, fontFamily:'newsreader',margin:4,padding:2 }} >
+      <div style={{ textAlign: 'center', width: "100%", height: '50px', fontWeight: "bold", fontSize: 24, margin:4,padding:2 }} >
         Patient List
       </div>
 

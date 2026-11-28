@@ -123,7 +123,7 @@ export default function History({ onClose, onRefresh , index }) {
 
 
     return (<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%' }}>
-        <div style={{ width: 600, height: 'auto', background: '#f7f1e3', margin: 10, padding: 10, borderRadius: 10 }}>
+        <div style={{ width: 600, height: 'auto', background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', margin: 10, padding: 10, borderRadius: 10 }}>
 
             <div className="row mb-2">
                 <div className="col-xs-12">

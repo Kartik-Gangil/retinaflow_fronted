@@ -203,7 +203,7 @@ export default function Patient({ onRefresh })
       </div>
     </div>
 
-    <div className={`print-section ${printSection === "advice" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, }}>
+    <div className={`print-section ${printSection === "advice" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10 }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#d9e1e9ff", height: "27px" }} >
 
@@ -260,7 +260,7 @@ export default function Patient({ onRefresh })
 
 
     {/* these are the date tabs which is used to see different appointment data in the table */}
-    <div className="hide-scrollbar" style={{ overflowX: 'auto', whiteSpace: 'nowrap', padding: '0px 0', background: '#f5f5f5', borderRadius: 6, marginBottom: '8px', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+    <div className="hide-scrollbar" style={{ overflowX: 'auto', whiteSpace: 'nowrap', padding: '0px 0', background: '#f1f3f8', borderRadius: 6, marginBottom: '8px', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
       <ul className="nav nav-tabs mb-0" style={{ flexWrap: 'nowrap', borderBottom: 'none', minWidth: 'max-content' }}>
         {anterior.map((rec, i) => (

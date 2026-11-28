@@ -179,12 +179,12 @@ export default function AddCompany()
             <Header />
         </div>
 
-        <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center', height: '20' }} >
+        <div style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center', height: '20' }} >
             Add Company
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%' }}>
-            <div style={{ width: 800, height: 'auto', background: '#f7f1e3', margin: 10, padding: 10, borderRadius: 10 }}>
+            <div style={{ width: 800, height: 'auto', background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', margin: 10, padding: 10, borderRadius: 10 }}>
 
                 <div className="row m-2">
                     <div className="col-lg-6 col-sx-12 mb-1">

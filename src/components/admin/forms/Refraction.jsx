@@ -224,7 +224,7 @@ export default function Refraction({ onClose, onRefresh, index }) {
 
 
   return (<div style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-    <div style={{ background: '#f7f1e3', margin: 10, padding: 10, borderRadius: 10 }}>
+    <div style={{ background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', margin: 10, padding: 10, borderRadius: 10 }}>
 
       <div className="mb-3">
         <select className="form-select"
