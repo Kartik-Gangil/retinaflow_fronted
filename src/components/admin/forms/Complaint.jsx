@@ -37,7 +37,7 @@ export default function Complaint({ stat, onClose, onRefresh, index }) {
             Swal.fire({
                 position: "top-end",
                 icon: "success",
-                title: "Category Submit Successfully",
+                title: "Saved successfully",
                 showConfirmButton: false,
                 timer: 2000
             });
@@ -46,7 +46,7 @@ export default function Complaint({ stat, onClose, onRefresh, index }) {
             Swal.fire({
                 position: "top-end",
                 icon: "error",
-                title: "Your work has been not saved",
+                title: "Could not save. Please try again",
                 showConfirmButton: false,
                 timer: 2000
             });
@@ -89,7 +89,7 @@ export default function Complaint({ stat, onClose, onRefresh, index }) {
             Swal.fire({
                 position: "top-end",
                 icon: "success",
-                title: "Category Submit Successfully",
+                title: "Saved successfully",
                 showConfirmButton: false,
                 timer: 2000
             });
@@ -98,7 +98,7 @@ export default function Complaint({ stat, onClose, onRefresh, index }) {
             Swal.fire({
                 position: "top-end",
                 icon: "error",
-                title: "Your work has been not saved",
+                title: "Could not save. Please try again",
                 showConfirmButton: false,
                 timer: 2000
             });

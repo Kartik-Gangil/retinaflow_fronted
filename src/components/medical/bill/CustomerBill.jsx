@@ -1,3 +1,4 @@
+import Swal from "sweetalert2";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import MainContext from "../../../context/MainContext";
 import { deleteData, getData, postData, putData } from "../../../services/FetchNodeAdminServices";
@@ -98,10 +99,12 @@ export default function CustomerBill()
 
   const handleSave = async () => {
     // remove empty rows
+    if (!String(patientName || "").trim()) { Swal.fire({ icon: "warning", title: "Please enter the customer name" }); return; }
+    if (phoneNo && !/^\d{10}$/.test(String(phoneNo).trim())) { Swal.fire({ icon: "warning", title: "Please enter a 10-digit phone number" }); return; }
     const filteredItems = items.filter((row) => isRowComplete(row)).map((row) => ({ ...row, amount: Number(row.quantity) * Number(row.mrp) }));
 
     if (filteredItems.length === 0) {
-      alert("Please enter at least one item");
+      Swal.fire({ icon: "warning", title: "Please enter at least one item" });
       return;
     }
 
@@ -118,17 +121,17 @@ export default function CustomerBill()
       console.log(billData);
       const response = await postData("medical/api/saleBill", billData);
 
-      const result = response.data;
+      const result = response?.data ?? response;
       // console.log(response);
       if (result?.success) {
-        alert("Bill Saved Successfully ✅");
+        Swal.fire({ icon: "success", title: "Bill Saved Successfully ✅" });
         setItems([emptyRow]); // reset table
       } else {
-        alert(response.error);
+        Swal.fire({ icon: "error", title: response.error });
       }
     } catch (error) {
       console.error(error);
-      alert("Server Error ❌");
+      Swal.fire({ icon: "error", title: "Server Error ❌" });
     }
   };
 
@@ -143,7 +146,7 @@ export default function CustomerBill()
     const filteredItems = items.filter((row) => isRowComplete(row)).map((row) => ({ ...row, amount: Number(row.quantity) * Number(row.mrp) }));
 
     if (filteredItems.length === 0) {
-      alert("Please enter at least one item");
+      Swal.fire({ icon: "warning", title: "Please enter at least one item" });
       return;
     }
 
@@ -161,33 +164,33 @@ export default function CustomerBill()
       const response = await putData(`medical/api/update/SaleBill/${editData[0].id}`, billData);
       console.log(response)
       if (response.data.data.success) {
-        alert("Bill Updated Successfully ✅");
+        Swal.fire({ icon: "success", title: "Bill Updated Successfully ✅" });
         navigate("/showcustomerbill");
       } else {
-        alert("Update Failed ❌");
+        Swal.fire({ icon: "error", title: "Update Failed ❌" });
       }
     } catch (error) {
       console.error(error);
-      alert("Server Error ❌");
+      Swal.fire({ icon: "error", title: "Server Error ❌" });
     }
 
   }
 
 
   const handleDelete = async () => {
-    //  if (!billId) return alert("No Bill ID");
+    //  if (!billId) return Swal.fire({ icon: "warning", title: "No Bill ID" });
     try {
       // console.log(editData)
       const res = await deleteData(`medical/api/delete/saleBill/${editData[0].id}`);
       // console.log(res)
       if (res.data.success) {
-        alert("Deleted Successfully");
+        Swal.fire({ icon: "success", title: "Deleted Successfully" });
         navigate("/showcustomerbill");
       } else {
-        alert("Delete Failed");
+        Swal.fire({ icon: "error", title: "Delete Failed" });
       }
     } catch (err) {
-      alert("Server Error");
+      Swal.fire({ icon: "error", title: "Server Error" });
     }
 
   }

@@ -173,7 +173,7 @@ export default function DisplayDoctor()
       Swal.fire({
         position: "top-end",
         icon: "error",
-        title: "Your work has been not saved",
+        title: "Could not save. Please try again",
         showConfirmButton: false,
         timer: 2000
       });
@@ -198,22 +198,18 @@ export default function DisplayDoctor()
         DoctorDelete()
 
       } else if (result.isDenied) {
-        Swal.fire("Category not change", "", "info");
+        Swal.fire("No changes made", "", "info");
       }
     });
   }
 
   const DoctorDelete = async () => {
-    const body = {
-      doctorid: doctorId,
-    }
-
-    const result = await deleteData(`doctor/api/v1/${id}`, { Authorization: localStorage.getItem('token') })
+    const result = await deleteData(`doctor/api/v1/${doctorId}`, { Authorization: localStorage.getItem('token') })
     if (result.status) {
       Swal.fire({
         position: "top-end",
         icon: "success",
-        title: "Doctor Delete Successfully",
+        title: "Staff member deleted",
         showConfirmButton: false,
         timer: 2000
       });
@@ -222,7 +218,7 @@ export default function DisplayDoctor()
       Swal.fire({
         position: "top-end",
         icon: "error",
-        title: "Your work has been saved",
+        title: result?.error || "Could not delete",
         showConfirmButton: false,
         timer: 2000
       });

@@ -11,6 +11,12 @@ export default function ShowPatientDetails()
 
   const [showModal, setShowModal] = useState(false)
   const [selectedPatient, setSelectedPatient] = useState({})
+  const [search, setSearch] = useState('')
+  const q = search.trim().toLowerCase()
+  const shownPatients = q
+    ? allPatients.filter((p) => [p.id, p.FullName, p.Phone, p.City]
+        .some((v) => v !== undefined && v !== null && String(v).toLowerCase().includes(q)))
+    : allPatients
 
 
   useEffect(() => {
@@ -175,6 +181,11 @@ export default function ShowPatientDetails()
         Patient List
       </div>
 
+      <div className="d-flex justify-content-end mb-3">
+        <input type="search" className="form-control" style={{ maxWidth: 320 }} placeholder="Search by name, mobile or ID"
+          value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search patients" />
+      </div>
+
       <div className="table-responsive table-bordered table-sm">
         <table className='table table-striped table-bordered'>
           <thead className="table-secondary">
@@ -195,8 +206,8 @@ export default function ShowPatientDetails()
           </thead>
 
           <tbody className="table-group-divider">
-            {allPatients.length > 0 ?
-              allPatients.map((item, i) => {
+            {shownPatients.length > 0 ?
+              shownPatients.map((item, i) => {
                 return (
                   <tr key={i}>
                     <td>{item.id}</td>

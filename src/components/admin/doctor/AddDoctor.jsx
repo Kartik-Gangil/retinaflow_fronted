@@ -25,7 +25,19 @@ export default function AddDoctor() {
     const fileInputRef = useRef(null);
 
 
-    const handleSubmit = async () => {
+    const handleSubmit = async (e) => {
+        e?.preventDefault?.();
+        const problems = [];
+        if (!name.trim()) problems.push('full name');
+        if (!/^\S+@\S+\.\S+$/.test(email)) problems.push('a valid email');
+        if (String(Pwd).length < 6) problems.push('a password of at least 6 characters');
+        if (!['CONSULTANT', 'Admin', 'Front_Desk', 'Receptionist', 'Doctor', 'Developer'].includes(designation)) problems.push('a role');
+        if (!['Male', 'Female', 'Other'].includes(Gender)) problems.push('gender');
+        if (mobile && !/^\d{10}$/.test(String(mobile).trim())) problems.push('a 10-digit mobile number');
+        if (problems.length) {
+            Swal.fire({ icon: 'warning', title: 'Please check the form', text: `Enter ${problems.join(', ')}.` });
+            return;
+        }
         const body = {
             "FullName": name,
             "Department": department,
@@ -41,22 +53,22 @@ export default function AddDoctor() {
             // 'uploadReport':uploadReport,
         }
         const response = await postData('doctor/api/v1/addDoctor', body);
-        localStorage.setItem('branch', response.branch);
         if (response.status) {
             Swal.fire({
                 position: "top-end",
                 icon: "success",
-                title: "Doctor Data Submit Successfully",
+                title: "Staff member added",
                 showConfirmButton: false,
                 timer: 2000
             });
+            resetData();
         }
 
         else {
             Swal.fire({
                 position: "top-end",
                 icon: "error",
-                title: "Your work has been not saved",
+                title: response?.message || response?.error || "Staff member could not be added",
                 showConfirmButton: false,
                 timer: 2000
             });
@@ -73,7 +85,9 @@ export default function AddDoctor() {
         setAddrss('');
         setState('');
         setCity('');
-
+        setPwd('');
+        setGender('');
+        setArea('');
         setUploadReport('');
         if (fileInputRef.current) {
             fileInputRef.current.value = ""; // <-- clear file input
@@ -91,7 +105,7 @@ export default function AddDoctor() {
             <h1 className="fw-bold m-2 p-2" style={{textAlign:'center'}}>Add Doctor</h1>
             <hr style={{width:'95%',marginLeft:35}}/>
 
-        <div onClick={() => navigate('/displaydoctor')} style={{ marginLeft: '90%', marginTop: 7 }}>
+        <div onClick={() => navigate('/displaydoctor')} className="d-flex justify-content-end px-3" style={{ marginTop: 7 }}>
             <button type="button" className="btn btn-secondary">Show Doctor List</button>
         </div>
 
@@ -155,7 +169,7 @@ export default function AddDoctor() {
                 <div className="row">
                     <div className="col-lg-6 col-xs-12 mb-3">
                         <label className="form-label fw-bold ms-3">Password</label>
-                        <input value={Pwd} onChange={(e) => setPwd(e.target.value)} type="email" className="form-control" placeholder="Enter Email Address" />
+                        <input value={Pwd} onChange={(e) => setPwd(e.target.value)} type="password" autoComplete="new-password" className="form-control" placeholder="Enter Password" />
                     </div>
 
                     <div className="col-lg-6 col-xs-12 mb-3">
@@ -212,7 +226,7 @@ export default function AddDoctor() {
 
                 <div className="row mt-3">
                     <div className="col-6 d-flex justify-content-center">
-                        <button onClick={handleSubmit} type="Submit" className="btn btn-primary">Submit</button>
+                        <button onClick={handleSubmit} type="button" className="btn btn-primary">Submit</button>
                     </div>
 
                     <div className="col-6 d-flex justify-content-center">

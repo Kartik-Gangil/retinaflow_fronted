@@ -210,9 +210,6 @@ export default function BookAppoint({ onRefresh, close }) {
         getAllPatients();
         getAllDoctors();
 
-        setTimeout(() => {
-            window.$('.selectpicker').selectpicker('refresh');
-        }, 500);
     }, []);
 
     function resetData() {
@@ -232,10 +229,10 @@ export default function BookAppoint({ onRefresh, close }) {
     }
 
     const handleSubmit = async () => {
-        if (!patient) { alert("Please select a patient"); return; }
-        if (!doctor) { alert("Please select a doctor"); return; }
-        if (!date) { alert("Please select a date"); return; }
-        if (!time) { alert("Please select a time"); return; }
+        if (!patient) { Swal.fire({ icon: "warning", title: "Please select a patient" }); return; }
+        if (!doctor) { Swal.fire({ icon: "warning", title: "Please select a doctor" }); return; }
+        if (!date) { Swal.fire({ icon: "warning", title: "Please select a date" }); return; }
+        if (!time) { Swal.fire({ icon: "warning", title: "Please select a time" }); return; }
 
         const formDataObj = {
             P_id: patient,
@@ -258,7 +255,7 @@ export default function BookAppoint({ onRefresh, close }) {
             Swal.fire({
                 position: "top-end",
                 icon: "error",
-                title: "Appointment Booking Failed",
+                title: result?.message || result?.error || "Appointment Booking Failed",
                 showConfirmButton: false,
                 timer: 2000,
             });
@@ -299,7 +296,7 @@ export default function BookAppoint({ onRefresh, close }) {
                             onChange={(e) => setDoctor(e.target.value)}
                             required
                         >
-                            <option value=''>Select Doctor</option>
+                            <option value=''>{allDoctors.length ? 'Select Doctor' : 'No doctors yet. Add one under Staff'}</option>
                             {allDoctors.map((item, i) => (
                                 <option key={i} value={item.id}>{item.FullName}</option>
                             ))}

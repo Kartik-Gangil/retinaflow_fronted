@@ -22,7 +22,6 @@ export default function RegistrationFrom() {
         setMobileNumber('');
         setGender('');
         setDate('');
-        setAge('');
         setAddress('');
         setState('');
         setCity('');
@@ -32,6 +31,16 @@ export default function RegistrationFrom() {
 
 
     const handleSubmit = async () => {
+        const problems = [];
+        if (!name.trim()) problems.push('full name');
+        if (!/^\d{10}$/.test(String(MobileNumber).trim())) problems.push('a 10-digit mobile number');
+        if (!['Male', 'Female', 'Other'].includes(gender)) problems.push('gender');
+        if (!date || isNaN(new Date(date).getTime())) problems.push('date of birth');
+        else if (new Date(date) > new Date()) problems.push('a date of birth that is not in the future');
+        if (problems.length) {
+            Swal.fire({ icon: 'warning', title: 'Please check the form', text: `Enter ${problems.join(', ')}.` });
+            return;
+        }
         const formData = new FormData()
 
         formData.append('FullName', name);
@@ -60,7 +69,7 @@ export default function RegistrationFrom() {
             Swal.fire({
                 position: "top-end",
                 icon: "success",
-                title: "Category Submit Successfully",
+                title: "Patient registered successfully",
                 showConfirmButton: false,
                 timer: 2000
             });
@@ -69,13 +78,13 @@ export default function RegistrationFrom() {
             Swal.fire({
                 position: "top-end",
                 icon: "error",
-                title: "Your work has been not saved",
+                title: result?.message || result?.error || "Patient could not be registered",
                 showConfirmButton: false,
                 timer: 2000
             });
         }
 
-        // resetData();
+        if (result.status) resetData();
     }
 
 

@@ -32,6 +32,8 @@ export default function Report({ onClose, onRefresh }) {
         onRefresh();
     }
     const handleSubmit = async () => {
+        if (!String(reportName || '').trim()) { Swal.fire({ icon: 'warning', title: 'Please enter the report name' }); return; }
+        if (!uploadReport?.bytes) { Swal.fire({ icon: 'warning', title: 'Please choose a file to upload' }); return; }
         const formData = new FormData();
 
         formData.append('name', reportName);
@@ -54,7 +56,7 @@ export default function Report({ onClose, onRefresh }) {
             Swal.fire({
                 position: "top-end",
                 icon: "error",
-                title: "Your work has been not saved",
+                title: "Could not save. Please try again",
                 showConfirmButton: false,
                 timer: 2000
             });

@@ -77,7 +77,11 @@ export default function AddProduct()
 
 
     const handleSubmitData = async () => {
-        alert(1)
+        if (!String(product || '').trim()) { Swal.fire({ icon: 'warning', title: 'Please enter the product name' }); return; }
+        if (!supplierId) { Swal.fire({ icon: 'warning', title: 'Please select a supplier' }); return; }
+        for (const [label, v] of [['MRP', mrp], ['Purchase rate', prate], ['SGST', sgst], ['CGST', cgst]]) {
+            if (v !== '' && v !== undefined && v !== null && !Number.isFinite(Number(v))) { Swal.fire({ icon: 'warning', title: `${label} must be a number` }); return; }
+        }
         var formData = new FormData()
 
        // formData.append('status', status);
@@ -129,7 +133,7 @@ export default function AddProduct()
             Swal.fire({
                 position: "top-end",
                 icon: "success",
-                title: "Category Submit Successfully",
+                title: "Product added",
                 showConfirmButton: false,
                 timer: 2000
             });
@@ -139,7 +143,7 @@ export default function AddProduct()
             Swal.fire({
                 position: "top-end",
                 icon: "error",
-                title: "Your work has been not saved",
+                title: "Could not save. Please try again",
                 showConfirmButton: false,
                 timer: 2000
             });

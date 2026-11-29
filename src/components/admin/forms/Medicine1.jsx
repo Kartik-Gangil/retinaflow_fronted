@@ -140,7 +140,7 @@ export default function Medicine1({ onClose, onRefresh, index })
     setSource("medicine");
 
     setTimeout(() => {
-      window.$('.selectpicker').selectpicker('refresh');
+      if (window.$?.fn?.selectpicker) window.$('.selectpicker').selectpicker('refresh');
     }, 300);
 
   }, [Medicine, index]);
@@ -232,7 +232,7 @@ export default function Medicine1({ onClose, onRefresh, index })
     const newItems = preparedItems.filter(row => isRowComplete(row) && !row.id);
 
     if (newItems.length === 0) {
-      alert("Please enter at least one new medicine to save");
+      Swal.fire({ icon: "warning", title: "Please enter at least one new medicine to save" });
       return;
     }
 
@@ -240,14 +240,14 @@ export default function Medicine1({ onClose, onRefresh, index })
       const response = await postData(`patient/v1/Medicine/${Aid}`, { filteredItems: newItems });
       const result = response.data;
       if (result.success) {
-        alert("Medicine Saved Successfully ✅");
+        Swal.fire({ icon: "success", title: "Medicine Saved Successfully ✅" });
         setItems([emptyRow]); // reset table
       } else {
-        alert("Failed to save Medicine ❌");
+        Swal.fire({ icon: "error", title: "Failed to save Medicine ❌" });
       }
     } catch (error) {
       console.error(error);
-      alert("Server Error ❌");
+      Swal.fire({ icon: "error", title: "Server Error ❌" });
     }
     onClose();
 
@@ -286,7 +286,7 @@ export default function Medicine1({ onClose, onRefresh, index })
       const medicines = items;
 
       // if (filteredItems.length === 0) {
-      //   alert("Please enter at least one item");
+      //   Swal.fire({ icon: "warning", title: "Please enter at least one item" });
       //   return;
       // }
       console.log(items)
@@ -350,7 +350,7 @@ export default function Medicine1({ onClose, onRefresh, index })
       const filteredItems = preparedItems.filter(row => isRowComplete(row));
 
       if (filteredItems.length === 0) {
-        alert("Please enter at least one item");
+        Swal.fire({ icon: "warning", title: "Please enter at least one item" });
         return;
       }
 
@@ -401,7 +401,7 @@ export default function Medicine1({ onClose, onRefresh, index })
         .filter(row => isRowComplete(row));
 
       if (filteredItems.length === 0) {
-        alert("Please enter at least one item");
+        Swal.fire({ icon: "warning", title: "Please enter at least one item" });
         return;
       }
 
@@ -421,7 +421,7 @@ export default function Medicine1({ onClose, onRefresh, index })
         Swal.fire({
           position: "top-end",
           icon: "error",
-          title: "Your work has been not saved",
+          title: "Could not save. Please try again",
           showConfirmButton: false,
           timer: 2000
         });

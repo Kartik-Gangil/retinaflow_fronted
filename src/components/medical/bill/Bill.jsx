@@ -1,3 +1,4 @@
+import Swal from "sweetalert2";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import MainContext from "../../../context/MainContext";
 import { deleteData, postData, putData } from "../../../services/FetchNodeAdminServices";
@@ -172,10 +173,13 @@ export default function Bill()
   const handleSave = async () => {
 
     // remove empty rows
+    if (!companyName) { Swal.fire({ icon: "warning", title: "Please select a supplier" }); return; }
+    if (!String(billNo || "").trim()) { Swal.fire({ icon: "warning", title: "Please enter the invoice number" }); return; }
+    if (!date) { Swal.fire({ icon: "warning", title: "Please select the invoice date" }); return; }
     const filteredItems = items.filter(row => isRowComplete(row));
 
     if (filteredItems.length === 0) {
-      alert("Please enter at least one item");
+      Swal.fire({ icon: "warning", title: "Please enter at least one item" });
       return;
     }
 
@@ -193,18 +197,18 @@ export default function Bill()
       // console.log(billData)
       const response = await postData("medical/api/PurchaseBill", billData);
 
-      const result = response.data;
+      const result = response?.data ?? response;
       // console.log(response)
       if (result.success) {
-        alert("Bill Saved Successfully ✅");
+        Swal.fire({ icon: "success", title: "Bill Saved Successfully ✅" });
         setItems([emptyRow]); // reset table
       } else {
-        alert("Failed to save bill ❌");
+        Swal.fire({ icon: "error", title: result?.error || "Failed to save bill" });
       }
 
     } catch (error) {
       console.error(error);
-      alert("Server Error ❌");
+      Swal.fire({ icon: "error", title: "Server Error ❌" });
     }
   };
 
@@ -218,7 +222,7 @@ export default function Bill()
     const filteredItems = items.filter(row => isRowComplete(row));
 
     if (filteredItems.length === 0) {
-      alert("Please enter at least one item");
+      Swal.fire({ icon: "warning", title: "Please enter at least one item" });
       return;
     }
 
@@ -236,18 +240,18 @@ export default function Bill()
       // console.log(billData)
       const response = await putData(`medical/api/update/purchaseBill/${editData[0].id}`, billData);
       // console.log(response)
-      const result = response.data;
+      const result = response?.data ?? response;
       // console.log(response)
       if (result.success) {
-        alert("Bill Saved Successfully ✅");
+        Swal.fire({ icon: "success", title: "Bill Saved Successfully ✅" });
         setItems([emptyRow]); // reset table
       } else {
-        alert("Failed to save bill ❌");
+        Swal.fire({ icon: "error", title: result?.error || "Failed to save bill" });
       }
 
     } catch (error) {
       console.error(error);
-      alert("Server Error ❌");
+      Swal.fire({ icon: "error", title: "Server Error ❌" });
     }
 
 
@@ -272,14 +276,14 @@ export default function Bill()
       const res = await deleteData(`medical/api/delete/purchaseBill/${editData[0].id}`);
       console.log(res)
       if (res.data.success) {
-        alert("Deleted ✅");
+        Swal.fire({ icon: "warning", title: "Deleted ✅" });
         navigate("/showbill"); // refresh table
       } else {
-        alert("Delete failed");
+        Swal.fire({ icon: "warning", title: "Delete failed" });
       }
     } catch (err) {
       console.error(err);
-      alert("Server error");
+      Swal.fire({ icon: "error", title: "Server error" });
     }
   };
 
