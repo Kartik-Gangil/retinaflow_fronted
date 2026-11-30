@@ -67,7 +67,7 @@ export default function Login() {
           </div>
         </div>
 
-        <div className="small" style={{ color: "rgba(255,255,255,.6)" }}>© {new Date().getFullYear()} Modi Eye Care · Retina Flow</div>
+        <div className="small" style={{ color: "rgba(255,255,255,.6)" }}>© {new Date().getFullYear()}· Retina Flow</div>
       </section>
 
       <section className="rf-auth-form">
@@ -78,7 +78,7 @@ export default function Login() {
           </div>
 
           <h1 className="h3 mb-1">Welcome back</h1>
-          <p className="text-muted mb-4">Sign in to Modi Eye Care to continue.</p>
+          <p className="text-muted mb-4">Sign in to Retina Flow to continue.</p>
 
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
