@@ -223,8 +223,8 @@ export default function PatientHistory({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Medicines</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("medicines")} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Medicines", null, 1200)} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint("medicines")} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Medicines", null, 1200)} />
         </button>
 
       </div>
@@ -279,8 +279,8 @@ export default function PatientHistory({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Vision</h3>
         <button className="btn p-0 border-0 bg-transparent noPrint" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint('vision')} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Vision")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint('vision')} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Vision")} />
         </button>
 
       </div>
@@ -388,8 +388,8 @@ export default function PatientHistory({ onRefresh })
 
         <h3 className="fs-5 fw-bold m-0">Refraction</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("refraction", refractionData[0])} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => {
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint("refraction", refractionData[0])} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => {
             openDialog("Refraction", refractionData ? refractionData[0]?.id : null)
             onRefresh()
           }} />
@@ -504,8 +504,8 @@ export default function PatientHistory({ onRefresh })
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c4f3d4ff", height: "27px" }} >
         <h3 className="fs-6 fw-bold m-0">Surgery</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("surgery")} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Surgery")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint("surgery")} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Surgery")} />
         </button>
       </div>
 
@@ -552,7 +552,7 @@ export default function PatientHistory({ onRefresh })
     <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: '#fff', border: '1px solid var(--rf-border)', borderRadius: 10, height: "27px" }} >
       <h3 className="fs-6 fw-bold m-0">Anterior</h3>
       <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }} onClick={() => openDialog("Anterior")}>
-        <img src="/images/pencil.png" alt="edit" style={{ width: 17 }} />
+        <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17 }} />
       </button>
     </div>
 
@@ -694,7 +694,7 @@ export default function PatientHistory({ onRefresh })
 
       <h3 className="fs-5 fw-bold m-0">Posterior</h3>
       <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }} onClick={() => openDialog("Posterior")}>
-        <img src="/images/pencil.png" alt="edit" style={{ width: 17 }} />
+        <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17 }} />
       </button>
 
     </div>

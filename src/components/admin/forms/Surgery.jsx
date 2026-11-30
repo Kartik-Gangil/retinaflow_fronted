@@ -80,6 +80,10 @@ function SurgerySearchSelect({ value, onChange, onKeyDown }) {
 
   const wrapperRef = useRef(null);
   const inputRef = useRef(null);
+  const queryRef = useRef("");
+  queryRef.current = query;
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
   const filtered = query.trim()
     ? ALL_SURGERIES.filter(s => s.toLowerCase().includes(query.toLowerCase()))
@@ -107,6 +111,12 @@ function SurgerySearchSelect({ value, onChange, onKeyDown }) {
   useEffect(() => {
     const handler = (e) => {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+        // Typed text that wasn't picked from the list is kept: match a known surgery, or use it as a custom one
+        const typed = queryRef.current.trim();
+        if (typed && !(e.target.closest && e.target.closest("ul"))) {
+          const match = ALL_SURGERIES.find((s) => s.toLowerCase() === typed.toLowerCase());
+          onChangeRef.current(match || typed);
+        }
         setOpen(false);
         setQuery("");
       }
@@ -356,21 +366,22 @@ export default function Surgery({ index, onRefresh, onClose }) {
   const handleSave = async () => {
     const filteredItems = items.filter(row => isRowComplete(row));
     if (filteredItems.length === 0) {
-      alert("Please enter at least one item");
+      Swal.fire({ icon: "warning", title: "Please choose a surgery and an eye" });
       return;
     }
     try {
-      const response = await postData(`patient/v1/Surgery/${Aid}`,  filteredItems );
-      const result = response.data;
-      if (result.success) {
-        alert("Surgery Saved Successfully ✅");
+      // the API expects { filteredItems: [...] }
+      const response = await postData(`patient/v1/Surgery/${Aid}`, { filteredItems });
+      const result = response?.data ?? response;
+      if (result?.success || response?.status === 200 || response?.status === 201) {
+        Swal.fire({ icon: "success", title: "Surgery saved", timer: 1500, showConfirmButton: false });
         setItems([emptyRow]);
       } else {
-        alert("Failed to save surgery ❌");
+        Swal.fire({ icon: "error", title: result?.message || "Failed to save surgery" });
       }
     } catch (error) {
       console.error(error);
-      alert("Server Error ❌");
+      Swal.fire({ icon: "error", title: "Server error" });
     }
     onRefresh()
     onClose()
@@ -382,7 +393,7 @@ export default function Surgery({ index, onRefresh, onClose }) {
     try {
       const surgeries = items.filter(row => isRowComplete(row));
       if (surgeries.length === 0) {
-        alert("Please enter at least one item");
+        Swal.fire({ icon: "warning", title: "Please choose a surgery and an eye" });
         return;
       }
       const result = await putData(`patient/v1/update/surgery/${surgeries[0].id}`, surgeries[0]);

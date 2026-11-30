@@ -27,13 +27,14 @@ export default function Doctor({onClose, onRefresh})
         formData.append('created_at', currentDate());
         formData.append('updated_at', currentDate());
 
-         var result=await postData('',formData)
+         // No server endpoint exists for consultation doctors yet; say so instead of crashing.
+         var result={ status: false, message: "Saving consultation doctors isn't connected to the server yet" }
         if(result.status)
         {
             Swal.fire({
                         position: "top-end",
                         icon: "success",
-                        title: "Category Submit Successfully",
+                        title: "Saved successfully",
                         showConfirmButton: false,
                         timer: 2000
                    });
@@ -44,7 +45,7 @@ export default function Doctor({onClose, onRefresh})
             Swal.fire({
                        position: "top-end",
                        icon: "error",
-                       title: "Your work has been not saved",
+                       title: result.message || "Could not save. Please try again",
                        showConfirmButton: false,
                        timer: 2000
                      });

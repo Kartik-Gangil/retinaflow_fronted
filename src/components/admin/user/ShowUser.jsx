@@ -1,256 +1,150 @@
 import MainContext from "../../../context/MainContext";
-import { putData } from "../../../services/FetchNodeAdminServices";
-import Header from "../homepage/Header";
+import { putData, deleteData } from "../../../services/FetchNodeAdminServices";
 import { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 
-export default function ShowUser() {
+const ROLES = [
+  { value: "Admin", label: "Admin" },
+  { value: "Doctor", label: "Doctor" },
+  { value: "CONSULTANT", label: "Consultant" },
+  { value: "Receptionist", label: "Receptionist" },
+  { value: "Front_Desk", label: "Front desk" },
+  { value: "Developer", label: "Developer" },
+];
 
-  const [showDialog, setShowDialog] = useState(false);
-  const { allUsers, getAllUser } = useContext(MainContext)
-  const [role, setRole] = useState('');
-  const [employeeId, setEmployeeId] = useState('');
-  const [name, setName] = useState('');
-  const [mobile, setMobile] = useState('');
-  const [passwoard, setPasswoard] = useState('');
-  const [confirmPasswoard, setConfirmPasswoard] = useState('');
-  const [staff, setStaff] = useState('');
-  const [empStatus, setEmpStatus] = useState('');
+export default function ShowUser() {
+  const navigate = useNavigate();
+  const { allUsers, getAllUser } = useContext(MainContext);
+  const [editing, setEditing] = useState(null);
+  const [role, setRole] = useState("");
+  const [name, setName] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [department, setDepartment] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   useEffect(() => {
     getAllUser();
-  }, [])
+  }, []);
 
-
-  const UserForm = () => {
-    return (<div>
-      <div style={{ width: '100%' }}>
-        <div style={{ width: '100%', background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', padding: 10, borderRadius: 10 }}>
-
-          <div className="row">
-            <div className="col-lg-6 col-xs-12 mb-3 d-flex flex-column">
-              <label className="form-label fw-bold ms-3">Role</label>
-              <select className="form-select"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-
-              >
-                <option selected>Select-Role</option>
-                <option value="Super Admin">Super Admin</option>
-                <option value="Manager">Manager</option>
-                <option value="EDF Staff">EDF Staff</option>
-                <option value="App User">App User</option>
-              </select>
-            </div>
-
-            <div className="col-lg-6 col-xs-12 mb-3">
-              <label className="form-label fw-bold ms-3">Employee Id</label>
-              <input value={employeeId} onChange={(e) => setEmployeeId(e.target.value)} type="text" class="form-control" placeholder="Enter Employee Id" />
-            </div>
-
-          </div>
-
-          <div className="row">
-            <div className="col-lg-6 col-xs-12 mb-3">
-              <label className="form-label fw-bold ms-3">Full Name</label>
-              <input value={name} onChange={(e) => setName(e.target.value)} type="text" class="form-control" placeholder="Enter Full Name" />
-            </div>
-
-            <div className="col-lg-6 col-xs-12 mb-3">
-              <label className="form-label fw-bold ms-3">Mobile no.</label>
-              <input value={mobile} onChange={(e) => setMobile(e.target.value)} type="text" class="form-control" placeholder="Enter Mobile no." />
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-6 col-xs-12 mb-3">
-              <label className="form-label fw-bold ms-3">Passwoard</label>
-              <input value={passwoard} onChange={(e) => setPasswoard(e.target.value)} type="text" class="form-control" placeholder="Enter Passwoard" />
-            </div>
-
-            <div className="col-lg-6 col-xs-12 mb-3">
-              <label className="form-label fw-bold ms-3">Confirm Passwoard</label>
-              <input value={confirmPasswoard} onChange={(e) => setConfirmPasswoard(e.target.value)} type="text" class="form-control" placeholder="Enter Confirm Passwoard." />
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-6 col-xs-12 mb-3 d-flex flex-column">
-              <label className="form-label fw-bold ms-3">Staff</label>
-              <select className="form-select"
-                value={staff}
-                onChange={(e) => setStaff(e.target.value)}
-              >
-                <option selected>Select-Staff</option>
-                <option value="1">One</option>
-                <option value="2">Two</option>
-                <option value="3">Three</option>
-              </select>
-            </div>
-
-            <div className="col-lg-6 col-xs-12 mb-3 d-flex flex-column">
-              <label className="form-label fw-bold ms-3">Employee Status</label>
-              <select className="form-select"
-                value={empStatus}
-                onChange={(e) => setEmpStatus(e.target.value)}
-              >
-                <option selected value="">Select-Status</option>
-                <option value="Enabled">Enabled</option>
-                <option value="Disabled">Disabled</option>
-              </select>
-            </div>
-          </div>
-
-
-
-          <div className="row mt-3">
-            <div className="col-6 d-flex justify-content-center">
-              <button type="Submit" className="btn btn-primary">Edit</button>
-            </div>
-
-            <div className="col-6 d-flex justify-content-center">
-              <button type="reset" className="btn btn-primary">Delete</button>
-            </div>
-
-          </div>
-
-
-        </div>
-      </div>
-
-    </div>)
-  }
-
-  const openDailog = () => {
-    setShowDialog(true);
-  }
-
-  const closeDailog = () => {
-    setShowDialog(false);
-  }
-
-
-  const renderModal = () => {
-    if (!showDialog) return null;
-
-    return (<div>
-      <div className="modal show d-flex" tabIndex="-1">
-        <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: 720, width: "92%", minHeight: 100 }} >
-          <div className="modal-content" style={{ minHeight: 400, height: 'auto', width: 820 }}>
-            <div className="modal-header h4">
-              Add user
-              <button type="button" className="btn-close" onClick={closeDailog}></button>
-            </div>
-
-            <div className="modal-body">
-              {UserForm()}
-            </div>
-
-          </div>
-        </div>
-      </div>
-      {/* Overlay */}
-      <div className="modal-backdrop fade show" style={{ width: '100%', height: '100%' }}></div>
-
-    </div>)
-  }
+  const openDialog = (user) => {
+    setEditing(user);
+    setRole(user.Designation || "");
+    setName(user.FullName || "");
+    setMobile(user.Phone || "");
+    setDepartment(user.Department || "");
+    setPassword("");
+    setConfirmPassword("");
+  };
+  const closeDialog = () => setEditing(null);
 
   const handleEditSubmit = async () => {
+    if (!name.trim()) { Swal.fire({ icon: "warning", title: "Please enter the full name" }); return; }
+    if (mobile && !/^\d{10}$/.test(String(mobile).trim())) { Swal.fire({ icon: "warning", title: "Please enter a 10-digit mobile number" }); return; }
+    if (password && password.length < 6) { Swal.fire({ icon: "warning", title: "Password must be at least 6 characters" }); return; }
+    if (password !== confirmPassword) { Swal.fire({ icon: "warning", title: "Passwords don't match" }); return; }
 
-    var body = {
-      'role': role,
-      'employeeid': employeeId,
-      'name': name,
-      'mobile': mobile,
-      'password': password,
-      'confirmPassword': confirmPassword,
-      'staff': staff,
-      'empstatus': empStatus
-    };
+    const body = { FullName: name.trim(), Phone: mobile.trim(), Designation: role, Department: department.trim() || undefined };
+    if (password) body.Password = password;
 
-    var result = await putData('/', body);
-    if (result.status) {
-      Swal.fire({
-        position: "top-end",
-        icon: "success",
-        title: "User Edit Submit Successfully",
-        showConfirmButton: false,
-        timer: 2000
-      });
-
+    const result = await putData(`doctor/api/v1/${editing.id}`, body);
+    if (result?.status) {
+      Swal.fire({ position: "top-end", icon: "success", title: "User updated", showConfirmButton: false, timer: 2000 });
+      closeDialog();
+      getAllUser();
+    } else {
+      Swal.fire({ position: "top-end", icon: "error", title: result?.error || "Could not update user", showConfirmButton: false, timer: 2500 });
     }
-    else {
-      Swal.fire({
-        position: "top-end",
-        icon: "error",
-        title: "Your work has been not saved",
-        showConfirmButton: false,
-        timer: 2000
-      });
+  };
 
-    }
-
-  }
-
-  const handleUserDoctor = async () => {
+  const handleDelete = () => {
     Swal.fire({
-      title: "Do you want to Delete the user?",
-      showDenyButton: true,
+      title: `Delete ${editing.FullName}?`,
+      text: "This removes their login.",
+      icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Delete",
-      denyButtonText: `Don't delete`
-    }).then((result) => {
-      if (result.isConfirmed) {
-        UserDelete();
-      } else if (result.isDenied) {
-        Swal.fire("User not deleted", "", "info");
+      confirmButtonColor: "#dc2626",
+    }).then(async (r) => {
+      if (!r.isConfirmed) return;
+      if (editing.id === localStorage.getItem("doctorId")) {
+        Swal.fire({ icon: "warning", title: "You can't delete the account you're signed in with" });
+        return;
+      }
+      const result = await deleteData(`doctor/api/v1/${editing.id}`);
+      if (result?.status) {
+        Swal.fire({ position: "top-end", icon: "success", title: "User deleted", showConfirmButton: false, timer: 2000 });
+        closeDialog();
+        getAllUser();
+      } else {
+        Swal.fire({ position: "top-end", icon: "error", title: result?.error || "Could not delete user", showConfirmButton: false, timer: 2500 });
       }
     });
   };
 
-
-  const UserDelete = async () => {
-    const body = {
-      userId: UserId
-    };
-
-    const result = await deleteData("/", body);
-
-    if (result?.status) {
-      Swal.fire({
-        position: "top-end",
-        icon: "success",
-        title: "User Delete Successfully",
-        showConfirmButton: false,
-        timer: 2000
-      });
-
-      closeDailog();
-
-    }
-    else {
-      Swal.fire({
-        position: "top-end",
-        icon: "error",
-        title: "Your work has been not saved",
-        showConfirmButton: false,
-        timer: 2000
-      });
-
-    }
-
-  }
-
-
+  const renderModal = () => {
+    if (!editing) return null;
+    return (
+      <div>
+        <div className="modal show d-flex" tabIndex="-1">
+          <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: 640, width: "92%" }}>
+            <div className="modal-content">
+              <div className="modal-header">
+                <h5 className="m-0">Edit user</h5>
+                <button type="button" className="btn-close" onClick={closeDialog}></button>
+              </div>
+              <div className="modal-body">
+                <div className="row g-3">
+                  <div className="col-md-6">
+                    <label className="form-label fw-semibold">Role</label>
+                    <select className="form-select" value={role} onChange={(e) => setRole(e.target.value)}>
+                      {ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+                    </select>
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label fw-semibold">Full name</label>
+                    <input value={name} onChange={(e) => setName(e.target.value)} type="text" className="form-control" />
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label fw-semibold">Mobile no.</label>
+                    <input value={mobile} onChange={(e) => setMobile(e.target.value)} type="tel" className="form-control" />
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label fw-semibold">Department</label>
+                    <input value={department} onChange={(e) => setDepartment(e.target.value)} type="text" className="form-control" />
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label fw-semibold">New password</label>
+                    <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" className="form-control" placeholder="Leave blank to keep" autoComplete="new-password" />
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label fw-semibold">Confirm password</label>
+                    <input value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} type="password" className="form-control" autoComplete="new-password" />
+                  </div>
+                </div>
+              </div>
+              <div className="modal-footer justify-content-between">
+                <button type="button" className="btn btn-outline-danger" onClick={handleDelete}>Delete</button>
+                <div className="d-flex gap-2">
+                  <button type="button" className="btn btn-light" onClick={closeDialog}>Cancel</button>
+                  <button type="button" className="btn btn-primary" onClick={handleEditSubmit}>Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="modal-backdrop fade show" style={{ width: "100%", height: "100%" }}></div>
+      </div>
+    );
+  };
 
   return (<div>
     {renderModal()}
-   {/* <div>
-      <Header />
-    </div>  */}
-
-    <h1 className="fw-bold m-2 p-2" style={{}}>Show Users</h1>
-    
+    <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 m-2 p-2">
+      <h1 className="fw-bold m-0">Show Users</h1>
+      <button className="btn btn-primary" onClick={() => navigate("/userform")}>Add user</button>
+    </div>
 
     <div className="table-responsive">
       <table className="table table-bordered table-sm">
@@ -258,45 +152,35 @@ export default function ShowUser() {
           <tr>
             <th className="text-center">Seq</th>
             <th className="text-center">Name</th>
-            <th className="text-center">Employee Id</th>
+            <th className="text-center">Email</th>
             <th className="text-center">Mobile no.</th>
             <th className="text-center">Department</th>
-            <th className="text-center">Employee Status</th>
-            <th className="text-center">Edit </th>
+            <th className="text-center">Role</th>
+            <th className="text-center">Edit</th>
           </tr>
         </thead>
         <tbody>
-          {
-            allUsers.length > 0 ? (
-
-              allUsers.map((item, i) => {
-                return (<tr key={i}>
-
-                  <td className="text-center">{i + 1}</td>
-                  <td className="text-center">{item.FullName}</td>
-                  <td className="text-center">{item.id}</td>
-                  <td className="text-center">{item.Phone}</td>
-                  <td className="text-center">{item.Department}</td>
-                  <td className="text-center">{item.Designation}</td>
-                  <td className="text-center">
-                    <button onClick={openDailog} className="bg-warning px-3 text-uppercase text-white rounded border border-0">Update</button>
-                  </td>
-                </tr>
-                )
-              }
-              )
-            )
-              : (
-                <tr>
-                  <td colSpan="10" className="text-center">
-                    No Data Available
-                  </td>
-                </tr>
-              )
-          }
+          {allUsers.length > 0 ? (
+            allUsers.map((item, i) => (
+              <tr key={item.id || i}>
+                <td className="text-center">{i + 1}</td>
+                <td className="text-center">{item.FullName}</td>
+                <td className="text-center">{item.email}</td>
+                <td className="text-center">{item.Phone}</td>
+                <td className="text-center">{item.Department}</td>
+                <td className="text-center">{item.Designation}</td>
+                <td className="text-center">
+                  <button onClick={() => openDialog(item)} className="bg-warning px-3 text-uppercase text-white rounded border border-0">Update</button>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="10" className="text-center">No Data Available</td>
+            </tr>
+          )}
         </tbody>
       </table>
     </div>
-
-  </div>)
+  </div>);
 }

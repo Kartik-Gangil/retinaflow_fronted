@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Header from "../../admin/homepage/Header";
-import { postData,putData } from "../../../services/FetchNodeAdminServices";
+import { postData, putData, deleteData } from "../../../services/FetchNodeAdminServices";
 import Swal from "sweetalert2";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -38,6 +38,14 @@ export default function AddCompany()
 
 
     const handleSumbitData = async () => {
+        const missing = [['name', name], ['address', address], ['email', email], ['phone', phone], ['GST no.', gstno], ['DL no.', dlno]]
+            .filter(([, v]) => !String(v ?? '').trim()).map(([k]) => k);
+        if (missing.length) {
+            Swal.fire({ icon: 'warning', title: 'Please fill all fields', text: `Missing: ${missing.join(', ')}.` });
+            return;
+        }
+        if (!/^\S+@\S+\.\S+$/.test(email)) { Swal.fire({ icon: 'warning', title: 'Please enter a valid email' }); return; }
+        if (!/^\d{10}$/.test(String(phone).trim())) { Swal.fire({ icon: 'warning', title: 'Please enter a 10-digit phone number' }); return; }
         var formData = new FormData();
 
         formData.append('name', name);
@@ -57,7 +65,7 @@ export default function AddCompany()
             Swal.fire({
                 position: "top-end",
                 icon: "success",
-                title: "Company Submit Successfully",
+                title: "Supplier added",
                 showConfirmButton: false,
                 timer: 2000
             });
@@ -67,7 +75,7 @@ export default function AddCompany()
             Swal.fire({
                 position: "top-end",
                 icon: "error",
-                title: "Your work has been not saved",
+                title: "Could not save. Please try again",
                 showConfirmButton: false,
                 timer: 2000
             });
@@ -150,20 +158,21 @@ export default function AddCompany()
 
   const handleDelete = async () => {
 
-    if (!window.confirm("Delete this Company ?")) return;
+    const ok = await Swal.fire({ title: "Delete this supplier?", icon: "warning", showCancelButton: true, confirmButtonText: "Delete", confirmButtonColor: "#dc2626" });
+    if (!ok.isConfirmed) return;
     console.log(editData)
     try {
-      const res = await deleteData(`medical/api/delete/purchaseBill/${editData[0].id}`);
+      const res = await deleteData(`medical/api/delete/supplier/${editData[0].id}`);
       console.log(res)
-      if (res.data.success) {
-        alert("Deleted ✅");
+      if (res?.status === 200 || res?.data?.success) {
+        Swal.fire({ icon: "success", title: "Supplier deleted", timer: 1500, showConfirmButton: false });
         navigate("/showcompany"); // refresh table
       } else {
-        alert("Delete failed");
+        Swal.fire({ icon: "error", title: res?.error || "Delete failed" });
       }
     } catch (err) {
       console.error(err);
-      alert("Server error");
+      Swal.fire({ icon: "error", title: "Server error" });
     }
   };
 

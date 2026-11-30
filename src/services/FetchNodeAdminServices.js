@@ -3,6 +3,26 @@ import axios from "axios";
 // const serverURL = 'https://hospital-management-system.up.railway.app'
 const serverURL = import.meta.env.VITE_serverURL || 'http://localhost:5000'
 
+// Send the login token with every API call, and return to the login page when it is missing or expired.
+axios.interceptors.request.use((config) => {
+      const token = localStorage.getItem('token');
+      if (token && !config.headers?.Authorization && !config.headers?.authorization) {
+            config.headers = { ...(config.headers || {}), Authorization: token };
+      }
+      return config;
+});
+axios.interceptors.response.use((r) => r, (error) => {
+      const isLogin = error?.config?.url?.includes('/login');
+      if (error?.response?.status === 401 && !isLogin && window.location.pathname !== '/') {
+            localStorage.removeItem('token');
+            window.location.assign('/');
+      }
+      return Promise.reject(error);
+});
+
+// Network errors have no response; never let the callers crash on e.response.data
+const errorResult = (e) => e?.response?.data ?? { status: false, error: e?.message || 'Network error' };
+
 const currentDate = () => {
       let d = new Date();
       let cd = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
@@ -25,7 +45,7 @@ const postData = async (url, body, headers = {}) => {
             return result;
       }
       catch (e) {
-            return e.response.data;
+            return errorResult(e);
       }
 
 }
@@ -37,7 +57,7 @@ const getData = async (url, headers = {}) => {
             return result;
       }
       catch (e) {
-            return e.response.data;
+            return errorResult(e);
       }
 
 }
@@ -48,7 +68,7 @@ const putData = async (url, body, headers = {}) => {
             return result;
       }
       catch (e) {
-            return e.response.data;
+            return errorResult(e);
       }
 
 }
@@ -59,7 +79,7 @@ const deleteData = async (url, headers = {}) => {
             return result;
       }
       catch (e) {
-            return e.response.data;
+            return errorResult(e);
       }
 
 }

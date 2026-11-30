@@ -1,3 +1,4 @@
+import Swal from "sweetalert2";
 import { useRef, useState, useEffect, useContext } from "react";
 import "./AnteriorIcon.css";
 import { getData, postData } from "../../../services/FetchNodeAdminServices";
@@ -208,10 +209,10 @@ const PosteriorIcon = () => {
         left: pathsLeft,
         right: pathsRight,
       });
-      alert("Saved!");
+      Swal.fire({ icon: "success", title: "Drawing saved", timer: 1500, showConfirmButton: false });
     } catch (err) {
       console.error(err);
-      alert("Save failed");
+      Swal.fire({ icon: "error", title: "Save failed" });
     }
   };
 
@@ -225,7 +226,7 @@ const PosteriorIcon = () => {
       // alert("Loaded!");
     } catch (err) {
       console.error(err);
-      alert("Load failed");
+      Swal.fire({ icon: "error", title: "Could not load the drawing" });
     }
   };
 

@@ -64,7 +64,7 @@ export default function Contact() {
 
 
 
-        <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: 30, marginBottom: 20, textAlign: 'center' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-around', marginTop: 30, marginBottom: 20, textAlign: 'center', wordBreak: 'break-word' }}>
 
             <div>
                 <i className="bi bi-envelope-fill fs-5"><div>modieyecaregroup@gmail.com</div></i>
@@ -80,7 +80,7 @@ export default function Contact() {
 
 
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 40, marginBottom: 40 }}>
-            <div style={{ width: 500, height: 'auto', background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', padding: 10, margin: 10 }}>
+            <div style={{ width: 500, maxWidth: 'calc(100% - 20px)', height: 'auto', background: '#fff', boxShadow: 'var(--rf-shadow)', border: '1px solid var(--rf-border)', padding: 10, margin: 10 }}>
                 <div className="mb-3">
                     <input type="text" className="form-control" placeholder="Enter Name....." value={name} onChange={(e) => setName(e.target.value)} />
                 </div>

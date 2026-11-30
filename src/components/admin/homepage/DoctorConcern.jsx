@@ -169,8 +169,8 @@ export default function DoctorConcern({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Complaints</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("complaints")} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Complaints")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint("complaints")} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Complaints")} />
         </button>
 
       </div>
@@ -217,8 +217,8 @@ export default function DoctorConcern({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">History</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("history")} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("History")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint("history")} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("History")} />
         </button>
 
       </div>
@@ -270,8 +270,8 @@ export default function DoctorConcern({ onRefresh })
 
           <h3 className="fs-6 fw-bold m-0">Doctor</h3>
           <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-            <img src="/images/printer.png" alt="edit" style={{ width: 17 }}   onClick={() => window.print()}/>
-            <img src="/images/pencil.png" alt="edit" style={{ width: 17,marginLeft:10 }} onClick={() => openDialog("Doctor")} />
+            <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }}   onClick={() => window.print()}/>
+            <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17,marginLeft:10 }} onClick={() => openDialog("Doctor")} />
           </button>
         </div>
 
@@ -309,8 +309,8 @@ export default function DoctorConcern({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Diagnosis</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("diagnosis")} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Diagnosis")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint("diagnosis")} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Diagnosis")} />
         </button>
 
       </div>
@@ -359,8 +359,8 @@ export default function DoctorConcern({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Allegries</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("allegries")} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Allegries")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint("allegries")} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Allegries")} />
         </button>
 
       </div>
@@ -397,8 +397,8 @@ export default function DoctorConcern({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Report</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("report")} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Report")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint("report")} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Report")} />
         </button>
 
       </div>
@@ -444,7 +444,7 @@ export default function DoctorConcern({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Treatment</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }} onClick={() => openDialog("Treatment")}>
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17 }} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17 }} />
         </button>
 
       </div>
@@ -481,7 +481,7 @@ export default function DoctorConcern({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Report</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }} onClick={() => openDialog("Report")}>
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17 }} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17 }} />
         </button>
 
       </div>
