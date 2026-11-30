@@ -166,8 +166,8 @@ export default function Patient({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Investigation</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint('treatment')} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Investigation")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint('treatment')} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Investigation")} />
         </button>
 
       </div>
@@ -209,8 +209,8 @@ export default function Patient({ onRefresh })
 
         <h3 className="fs-6 fw-bold m-0">Advice Given</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint('advice')} />
-          <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Advice")} />
+          <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint('advice')} />
+          <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Advice")} />
         </button>
 
       </div>
@@ -252,9 +252,9 @@ export default function Patient({ onRefresh })
     <div className={` d-flex justify-content-between align-items-center w-100 mb-2 px-3`} style={{ background: "#ecc99aff", height: "27px" }} >
       <h3 className="fs-6 fw-bold m-0">Anterior</h3>
       <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-        <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint('anterior')} />
+        <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint('anterior')} />
         <i className="bi bi-brush" style={{ fontSize: 18, color: ' #ff8800', marginLeft: 10 }} onClick={() => openDialog("Anterioricon")}></i>
-        <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 5 }} onClick={() => openDialog("Anterior" , 0)} />
+        <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 5 }} onClick={() => openDialog("Anterior" , 0)} />
       </button>
     </div>
 
@@ -421,9 +421,9 @@ export default function Patient({ onRefresh })
       
       <h3 className="fs-5 fw-bold m-0">Posterior</h3>
       <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-        <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint('posterior')} />
+        <img src="/images/printer.png" alt="print" title="Print" role="button" style={{ width: 17 }} onClick={() => handlePrint('posterior')} />
         <i className="bi bi-brush" style={{ fontSize: 18, color: ' #ff8800', marginLeft: 10 }} onClick={() => openDialog("Posterioricon")}></i>
-        <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 5 }} onClick={() => openDialog("Posterior")} />
+        <img src="/images/pencil.png" alt="edit" title="Edit" role="button" style={{ width: 17, marginLeft: 5 }} onClick={() => openDialog("Posterior")} />
       </button>
     </div>
 

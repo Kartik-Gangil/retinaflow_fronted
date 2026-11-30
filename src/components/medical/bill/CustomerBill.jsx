@@ -231,12 +231,12 @@ export default function CustomerBill()
           <div className="row mb-2">
             <div className="col-md-4">
               <label className="form-label fw-bold me-2 mb-0" style={{ whiteSpace: "nowrap" }}>Patient Name :</label>
-              <input value={patientName} onChange={(e) => setPatientName(e.target.value)} type="text" className="form-control form-control-sm" />
+              <input value={patientName} onChange={(e) => setPatientName(e.target.value)} type="text" placeholder="Customer name" className="form-control form-control-sm" />
             </div>
 
             <div className="col-md-4">
               <label className="form-label fw-bold me-2 mb-0" style={{ whiteSpace: "nowrap" }}>Phone No : </label>
-              <input value={phoneNo} onChange={(e) => setPhoneNo(e.target.value)} type="text" className="form-control form-control-sm" />
+              <input value={phoneNo} onChange={(e) => setPhoneNo(e.target.value)} type="tel" inputMode="numeric" maxLength={10} placeholder="Mobile number" className="form-control form-control-sm" />
             </div>
 
             <div className="col-md-2 mt-3"></div>

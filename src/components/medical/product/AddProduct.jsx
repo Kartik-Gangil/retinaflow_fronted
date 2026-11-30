@@ -424,12 +424,12 @@ export default function AddProduct()
 
                      <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <label className="form-label fw-bold me-2 mb-0">M.R.P.: </label>
-                        <input type="text" value={mrp} onChange={(event) => setMRP(event.target.value)} className="form-control" placeholder="Enter M.R.P...." />
+                        <input type="number" min="0" step="any" inputMode="decimal" value={mrp} onChange={(event) => setMRP(event.target.value)} className="form-control" placeholder="Enter MRP" />
                     </div>
 
                     <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <label className="form-label fw-bold me-2 mb-0" style={{ whiteSpace: 'nowrap' }}>P Rate: </label>
-                        <input type="text" value={prate} onChange={(event) => setPRate(event.target.value)} className="form-control" placeholder="Enter rate..." />
+                        <input type="number" min="0" step="any" inputMode="decimal" value={prate} onChange={(event) => setPRate(event.target.value)} className="form-control" placeholder="Enter purchase rate" />
                     </div>
 
                     <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -460,17 +460,17 @@ export default function AddProduct()
                 <div className="row">
                     <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <label className="form-label fw-bold me-2 mb-0" style={{ whiteSpace: 'nowrap' }}>SGST % : </label>
-                        <input type="text" value={sgst} onChange={(event) => setSgst(event.target.value)} className="form-control" placeholder="Enter SGST." />
+                        <input type="number" min="0" step="any" inputMode="decimal" value={sgst} onChange={(event) => setSgst(event.target.value)} className="form-control" placeholder="Enter SGST %" />
                     </div>  
 
                     <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <label className="form-label fw-bold me-2 mb-0" style={{ whiteSpace: 'nowrap' }}>CGST % : </label>
-                        <input type="text" value={cgst} onChange={(event) => setCGST(event.target.value)} className="form-control" placeholder="Enter CGST." />
+                        <input type="number" min="0" step="any" inputMode="decimal" value={cgst} onChange={(event) => setCGST(event.target.value)} className="form-control" placeholder="Enter CGST %" />
                     </div>
 
                     <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <label className="form-label fw-bold me-2 mb-0">Conv.CASE: </label>
-                        <input type="text" value={case1} onChange={(event) => setCase1(event.target.value)} className="form-control" placeholder="Enter Here...." />
+                        <input type="number" min="0" step="any" inputMode="decimal" value={case1} onChange={(event) => setCase1(event.target.value)} className="form-control" placeholder="Enter units per case" />
                     </div>
 
                  {/*   <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -502,7 +502,7 @@ export default function AddProduct()
                {/* <div className="row">
                     <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <label className="form-label fw-bold me-2 mb-0">Conv.CASE: </label>
-                        <input type="text" value={case1} onChange={(event) => setCase1(event.target.value)} className="form-control" placeholder="Enter Here...." />
+                        <input type="number" min="0" step="any" inputMode="decimal" value={case1} onChange={(event) => setCase1(event.target.value)} className="form-control" placeholder="Enter units per case" />
                     </div>
 
                    <div className="col-lg-4 col-xs-12 mb-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

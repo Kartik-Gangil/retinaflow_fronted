@@ -6,6 +6,7 @@ import { useContext, useState, useEffect, useRef } from "react";
 
 export default function Medicine1({ onClose, onRefresh, index }) 
 {
+  const editIndex = index; // the row being edited; the table's map below shadows `index`
 
   const { Medicine, getAllProduct, product, Aid, getAllTemplatesData, templateData, getAllTemplates, templates } = useContext(MainContext);
   const navigate = useNavigate();
@@ -21,18 +22,18 @@ export default function Medicine1({ onClose, onRefresh, index })
   const [openRows, setOpenRows] = useState([]);          // which rows have dropdown open
   const dropdownRefs = useRef([]);                       // one ref per row
 
-  console.log(Medicine[index]);
 
 
 
 
   // Initialize when items change
   useEffect(() => {
-    if (items.length > 1) {
-      setSearchValues(items.map(item =>
-        item.DrugName && item.DrugName !== "Other" ? item.DrugName : "Other"
-      ));
-    }
+    // keep what the user typed; only fill rows whose drug is already set
+    setSearchValues(prev => items.map((item, i) => {
+      if (item.DrugName && item.DrugName !== "Other") return item.DrugName;
+      if (item.DrugName === "Other") return item.customDrug || prev[i] || "";
+      return prev[i] || "";
+    }));
     setOpenRows(items.map(() => false));
   }, [items.length]);
 
@@ -160,10 +161,9 @@ export default function Medicine1({ onClose, onRefresh, index })
 
 
   // Update input
+  // update immutably (the old in-place edit also changed the shared emptyRow object)
   const handleChange = (index, field, value) => {
-    const updated = [...items];
-    updated[index][field] = value;
-    setItems(updated);
+    setItems((prev) => prev.map((row, i) => (i === index ? { ...row, [field]: value } : row)));
   };
 
 
@@ -232,7 +232,10 @@ export default function Medicine1({ onClose, onRefresh, index })
     const newItems = preparedItems.filter(row => isRowComplete(row) && !row.id);
 
     if (newItems.length === 0) {
-      Swal.fire({ icon: "warning", title: "Please enter at least one new medicine to save" });
+      const labels = { DrugName: "drug name", eye: "eye", type: "type", dose: "dose", duration: "duration", time: "duration unit" };
+      const first = preparedItems.find((row) => !row.id) || {};
+      const missing = Object.keys(labels).filter((k) => !first[k]).map((k) => labels[k]);
+      Swal.fire({ icon: "warning", title: "Please enter at least one new medicine to save", text: missing.length ? `Missing: ${missing.join(", ")}.` : undefined });
       return;
     }
 
@@ -270,7 +273,9 @@ export default function Medicine1({ onClose, onRefresh, index })
       } else {
         dataToUse = Medicine; // ✅ was wrongly wrapped as [Medicine] before
       }
-      const normalized = normalizeItems(dataToUse);
+      let normalized = normalizeItems(dataToUse);
+      // in add mode, existing medicines are shown locked; give the doctor an empty row to add a new one
+      if (index === undefined || index === null) normalized = [...normalized, { ...emptyRow }];
       setItems(normalized);
       setSearchValues(normalized.map(item =>
         item.DrugName !== "Other" ? item.DrugName : item.customDrug || ""
@@ -497,7 +502,7 @@ export default function Medicine1({ onClose, onRefresh, index })
                             handleChange(index, "customDrug", "");
                           }
                         }}
-                        disabled={index == null && item.id}
+                        disabled={editIndex == null && !!item.id}
                       >
                         <option value="">Select Drug Name</option>
 
@@ -521,7 +526,7 @@ export default function Medicine1({ onClose, onRefresh, index })
       placeholder="Type medicine name..."
       value={searchValues[index] || ''}
       autoComplete="off"
-      disabled={index == null && item.id}
+      disabled={editIndex == null && !!item.id}
       onChange={(e) => {
         const val = e.target.value;
 
@@ -710,7 +715,7 @@ export default function Medicine1({ onClose, onRefresh, index })
                         value={item.eye}
                         onChange={(e) => handleChange(index, "eye", e.target.value)}
                         onKeyDown={(e) => handleKeyDown(e, index)}
-                        disabled={index == null && item.id}
+                        disabled={editIndex == null && !!item.id}
                       >
                         <option value='Select eye'>Select Eye</option>
                         <option value='Left eye'>Left Eye</option>
@@ -726,7 +731,7 @@ export default function Medicine1({ onClose, onRefresh, index })
                         value={item.type}
                         onChange={(e) => handleChange(index, "type", e.target.value)}
                         onKeyDown={(e) => handleKeyDown(e, index)}
-                        disabled={index == null && item.id}
+                        disabled={editIndex == null && !!item.id}
                       >
                         <option value='Select Type'>Select Type</option>
                         <option value='Eye Drop'>Eye Drop</option>
@@ -744,7 +749,7 @@ export default function Medicine1({ onClose, onRefresh, index })
                                value={item.dose}
                                onChange={(e) => handleChange(index, "dose", e.target.value)} 
                                onKeyDown={(e) => handleKeyDown(e, index)}
-                               disabled={index == null && item.id}
+                               disabled={editIndex == null && !!item.id}
                       >
                         <option value='Select-Dose'>Select-Dose-</option>
                         <option value='1 Times/Day'>1 Times/Day</option>
@@ -762,13 +767,13 @@ export default function Medicine1({ onClose, onRefresh, index })
 
                     <td>
                       <div style={{ display: 'flex' }}>
-                        <input size={2} style={{ width: "70px", marginRight: 5 }} type="text" className="form-control form-control-sm" value={item.duration} onChange={(e) => handleChange(index, "duration", e.target.value)} onKeyDown={(e) => handleKeyDown(e, index)} disabled={index == null && item.id} />
+                        <input size={2} style={{ width: "70px", marginRight: 5 }} type="text" className="form-control form-control-sm" value={item.duration} onChange={(e) => handleChange(index, "duration", e.target.value)} onKeyDown={(e) => handleKeyDown(e, index)} disabled={editIndex == null && !!item.id} />
                         <select className="form-select selectpicker"
                           data-live-search="true"
                           value={item.time}
                           onChange={(e) => handleChange(index, "time", e.target.value)}
                           onKeyDown={(e) => handleKeyDown(e, index)}
-                          disabled={index == null && item.id}
+                          disabled={editIndex == null && !!item.id}
                         >
                           <option value='Select Duration'>Select Duration</option>
                           <option value='Days'>Days</option>
@@ -781,7 +786,7 @@ export default function Medicine1({ onClose, onRefresh, index })
                       </div>
                     </td>
 
-                    <td><input size={2} type="text" className="form-control" value={item.comment} onChange={(e) => handleChange(index, "comment", e.target.value)} onKeyDown={(e) => handleKeyDown(e, index)} disabled={index == null && item.id} /></td>
+                    <td><input size={2} type="text" className="form-control" value={item.comment} onChange={(e) => handleChange(index, "comment", e.target.value)} onKeyDown={(e) => handleKeyDown(e, index)} disabled={editIndex == null && !!item.id} /></td>
                     <td><i className="bi bi-x-circle" style={{justifyItems:'center', fontSize:24,marginLeft:25,cursor:'pointer'}} onClick={() => handleRemoveRow(index)} ></i></td>
 
                   </tr>
