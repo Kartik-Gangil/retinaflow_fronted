@@ -312,7 +312,7 @@ export default function DisplayDoctor()
                   <td className="text-center">{item.State}</td>
                   <td className="text-center">{item.City} </td>
                   <td className="text-center">
-                    <button onClick={() => openDailog(item)} className="bg-warning px-3 text-uppercase text-white rounded border border-0" data-bs-toggle="modal" data-bs-target="#exampleModal">Update</button>
+                    <button onClick={() => openDailog(item)} className="bg-warning px-3 text-uppercase text-white rounded border border-0">Update</button>
                   </td>
                 </tr>
                 )
