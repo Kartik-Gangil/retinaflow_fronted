@@ -5,6 +5,7 @@ import MainContext from "../../../context/MainContext";
 import { useNavigate } from "react-router-dom";
 import { io } from 'socket.io-client'
 import InfiniteScroll from "react-infinite-scroll-component";
+import useLiveData from "../../../hooks/useLiveData";
 
 export default function MainDashboard() 
 {
@@ -30,14 +31,15 @@ export default function MainDashboard()
 
     async function loadFirstPage() {
       const res = await getAllTodayAppointments(1, city);
-      setallTodayAppointments(res.data);
-      setHasMore(1 < res.totalPages);
+      setallTodayAppointments(res?.data || []);
+      setHasMore(1 < (res?.totalPages || 0));
+      setPage(1);
     }
 
     loadFirstPage();
 
     getAppointmentCount().then((data) => {
-      setDeptCounts(data.count)
+      setDeptCounts(data?.count || {})
     }).catch((e) => {
       console.log(e)
     })
@@ -70,6 +72,23 @@ export default function MainDashboard()
   }, [city])
 
 
+  // Reload every page already on screen, so new patients and department moves
+  // made at other desks show up without a manual refresh.
+  const reloadLoadedPages = async () => {
+    const pages = Math.max(page, 1);
+    const results = await Promise.all(
+      Array.from({ length: pages }, (_, k) => getAllTodayAppointments(k + 1, city))
+    );
+    const rows = results.flatMap((r) => r?.data || []);
+    const seen = new Set();
+    setallTodayAppointments(rows.filter((r) => (seen.has(r.id) ? false : seen.add(r.id))));
+    const totalPages = results[results.length - 1]?.totalPages || 0;
+    setHasMore(pages < totalPages);
+    getAppointmentCount().then((data) => data?.count && setDeptCounts(data.count)).catch(() => {});
+  };
+
+  useLiveData("appointments", reloadLoadedPages);
+
   const fetchMoreData = async () => {
     const nextPage = page + 1;
     const res = await getAllTodayAppointments(nextPage, city);
@@ -81,17 +100,16 @@ export default function MainDashboard()
 
 
   const handleStatusChange = async (id, status) => {
-    allTodayAppointments.find((item) => item.id === id).status = status;
+    setallTodayAppointments((prev) => prev.map((item) => (item.id === id ? { ...item, status } : item)));
     await changeStatus(id, status);
-
   }
 
   const refreshDashboard = async () => {
     setPage(1);
 
     const res = await getAllTodayAppointments(1, city);
-    setallTodayAppointments(res.data);
-    setHasMore(1 < res.totalPages);
+    setallTodayAppointments(res?.data || []);
+    setHasMore(1 < (res?.totalPages || 0));
 
     closeDialog(); // 🔥 close modal
   };
@@ -255,7 +273,7 @@ export default function MainDashboard()
 
                   allTodayAppointments.map((item, i) => {
 
-                    return (<tr key={i}>
+                    return (<tr key={item.id || i}>
                       <td className="text-muted">{i + 1}</td>
                       <td>
                         <div className="d-flex align-items-center gap-2">

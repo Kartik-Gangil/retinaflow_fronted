@@ -23,8 +23,10 @@ const NAV = [
   {
     section: "Pharmacy",
     items: [
-      { to: "/showproduct", label: "Products", icon: "bi-capsule", also: ["/addproduct"] },
-      { to: "/showcompany", label: "Suppliers", icon: "bi-buildings", also: ["/addcompany"] },
+      { to: "/showproduct", label: "Medicines", icon: "bi-capsule" },
+      { to: "/addproduct", label: "Add medicine", icon: "bi-plus-circle" },
+      { to: "/showcompany", label: "Companies", icon: "bi-buildings" },
+      { to: "/addcompany", label: "Add company", icon: "bi-building-add" },
       { to: "/showbill", label: "Purchase bills", icon: "bi-receipt", also: ["/bill"] },
       { to: "/showcustomerbill", label: "Sales bills", icon: "bi-bag-check", also: ["/customerbill"] },
     ],
@@ -39,10 +41,10 @@ const TITLES = {
   "/adddoctor": "Add staff member",
   "/showuser": "Users",
   "/userform": "Add user",
-  "/showproduct": "Products",
-  "/addproduct": "Product",
-  "/showcompany": "Suppliers",
-  "/addcompany": "Supplier",
+  "/showproduct": "Medicines",
+  "/addproduct": "Add medicine",
+  "/showcompany": "Companies",
+  "/addcompany": "Add company",
   "/showbill": "Purchase bills",
   "/bill": "Purchase bill",
   "/showcustomerbill": "Sales bills",
@@ -166,7 +168,8 @@ export default function AppLayout() {
           </header>
 
           <main className={`rf-content ${isExam ? "rf-content-flush" : ""}`}>
-            <Outlet />
+            {/* remount the add forms on every visit, so "Add" after an edit starts empty */}
+            <Outlet key={["/addproduct", "/addcompany"].includes(path.toLowerCase()) ? location.key : undefined} />
           </main>
         </div>
       </div>

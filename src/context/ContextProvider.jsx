@@ -393,8 +393,7 @@ const ContextProvider = ({ children }) => {
   const getAllPatients = async () => {
     try {
       const result = await getData('patient/v1/patient/allPatient')
-      // console.log(result)
-      setAllPatients(result)
+      if (Array.isArray(result)) setAllPatients(result)
     } catch (error) {
       console.log(error)
     }
@@ -405,8 +404,8 @@ const ContextProvider = ({ children }) => {
   const getAllDoctors = async () => {
     try {
       const result = await getData('doctor/api/v1/get/allDoctors')
-      // console.log(result)
-      setAllDoctors(result)
+      // keep the last good list if the call failed
+      if (Array.isArray(result)) setAllDoctors(result)
     } catch (error) {
       console.log(error)
     }

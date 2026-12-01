@@ -9,6 +9,8 @@ import Advice from "../forms/Advice";
 import Report from '../forms/Report';
 import { useContext } from "react";
 import MainContext from "../../../context/MainContext";
+import Swal from "sweetalert2";
+import { postData, putData, deleteData } from "../../../services/FetchNodeAdminServices";
 
 import "../homepage/MainPrint.css"
 
@@ -21,7 +23,68 @@ export default function DoctorConcern({ onRefresh })
   const [selectedID, setSelectedID] = useState(null);                    //showDialog or showmodal ek h
   const [selectedIndex, setSelectedIndex] = useState(null);                    //showDialog or showmodal ek h
   const [modalPage, setModalPage] = useState("");
-  const { diagnosisList, histroy, complaint, PatientReports, allergies, deleteComplaint, deleteHistroy, deleteDiagnosis } = useContext(MainContext);
+  const { diagnosisList, histroy, complaint, PatientReports, allergies, deleteComplaint, deleteHistroy, deleteDiagnosis, P_id } = useContext(MainContext);
+  const allergyList = Array.isArray(allergies) ? allergies.filter((a) => String(a ?? "").trim()) : [];
+
+  const toast = (ok, title) => Swal.fire({ position: "top-end", icon: ok ? "success" : "error", title, showConfirmButton: false, timer: 2000 });
+  const confirmDelete = async (what) => (await Swal.fire({
+    title: `Delete ${what}?`, icon: "warning", showCancelButton: true, confirmButtonText: "Delete", confirmButtonColor: "#dc3545",
+  })).isConfirmed;
+
+  // allergies are one list per patient; edit/delete rewrite the list
+  const saveAllergies = async (list, okTitle) => {
+    const result = await postData(`patient/v1/pre-clinical/allergies/${P_id}`, { allergies: list });
+    toast(!!result?.status, result?.status ? okTitle : "Could not save. Please try again");
+    onRefresh();
+  };
+
+  const editAllergy = async (i) => {
+    const { value, isConfirmed } = await Swal.fire({
+      title: "Edit allergy", input: "text", inputValue: allergyList[i], showCancelButton: true, confirmButtonText: "Save",
+      inputValidator: (v) => (!String(v || "").trim() ? "Enter the allergy" : undefined),
+    });
+    if (!isConfirmed) return;
+    const list = [...allergyList];
+    list[i] = value.trim();
+    saveAllergies(list, "Allergy updated");
+  };
+
+  const deleteAllergy = async (i) => {
+    if (!(await confirmDelete(`"${allergyList[i]}"`))) return;
+    saveAllergies(allergyList.filter((_, k) => k !== i), "Allergy deleted");
+  };
+
+  const editReport = async (i) => {
+    const report = PatientReports[i];
+    const { value, isConfirmed } = await Swal.fire({
+      title: "Edit report",
+      html: `<input id="rf-rep-name" class="swal2-input" placeholder="Report name">
+             <div class="small text-muted mt-2">Replace the file (optional)</div>
+             <input id="rf-rep-file" type="file" class="form-control mt-1" style="max-width:320px;margin:auto">`,
+      didOpen: () => { document.getElementById("rf-rep-name").value = report?.name || ""; },
+      showCancelButton: true, confirmButtonText: "Save",
+      preConfirm: () => {
+        const name = document.getElementById("rf-rep-name").value.trim();
+        const file = document.getElementById("rf-rep-file").files[0];
+        if (!name) { Swal.showValidationMessage("Enter the report name"); return false; }
+        return { name, file };
+      },
+    });
+    if (!isConfirmed) return;
+    const formData = new FormData();
+    formData.append("name", value.name);
+    if (value.file) formData.append("file", value.file);
+    const result = await putData(`patient/v1/report/${P_id}/${i}`, formData);
+    toast(!!result?.status, result?.status ? "Report updated" : (result?.message || "Could not save. Please try again"));
+    onRefresh();
+  };
+
+  const deleteReport = async (i) => {
+    if (!(await confirmDelete(`report "${PatientReports[i]?.name || ""}"`))) return;
+    const result = await deleteData(`patient/v1/report/${P_id}/${i}`);
+    toast(!!result?.status, result?.status ? "Report deleted" : (result?.message || "Could not delete"));
+    onRefresh();
+  };
   const [printSection, setPrintSection] = useState(null);
   const doctor = [];
   const openDialog = (e, id = null, index = null) => {
@@ -163,7 +226,7 @@ export default function DoctorConcern({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "complaints" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '10px', display: 'block' }}>
+    <div data-print-key="complaints" data-print-title="Complaints" className={`print-section ${printSection === "complaints" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '10px', display: 'block' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c5e1f4ff", height: "27px" }} >
 
@@ -211,7 +274,7 @@ export default function DoctorConcern({ onRefresh })
     </div>
 
 
-    <div className={`print-section ${printSection === "history" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '5px', display: 'block' }}>
+    <div data-print-key="history" data-print-title="History" className={`print-section ${printSection === "history" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '5px', display: 'block' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c8ebedff", height: "27px" }} >
 
@@ -303,7 +366,7 @@ export default function DoctorConcern({ onRefresh })
 */}
 
 
-    <div className={`print-section ${printSection === "diagnosis" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, marginTop: 10, overflowY: 'auto', display: 'block' }}>
+    <div data-print-key="diagnosis" data-print-title="Diagnosis" className={`print-section ${printSection === "diagnosis" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, marginTop: 10, overflowY: 'auto', display: 'block' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#e4dcbcff", height: "27px" }} >
 
@@ -353,7 +416,7 @@ export default function DoctorConcern({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "allegries" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '10px' }}>
+    <div data-print-key="allegries" data-print-title="Allergies" className={`print-section ${printSection === "allegries" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '10px' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#f0d5d6ff", height: "27px" }} >
 
@@ -370,16 +433,21 @@ export default function DoctorConcern({ onRefresh })
           <thead>
             <tr className="table-secondary">
               <th className="p-1">Allergies</th>
+              <th className="bi p-1">Edit/Delete</th>
             </tr>
           </thead>
 
           <tbody>
-            {allergies.length > 0 ? <tr style={{ height: "20px" }}>
-              <td className="p-1">{allergies.map((item, i) => {
-                return (item + (i !== allergies.length - 1 ? ", " : ""))
-              })}</td>
-            </tr> : (<tr style={{ height: "20px", fontSize: '14px' }}>
-              <td colSpan="3">No record available</td>
+            {allergyList.length > 0 ? allergyList.map((item, i) => (
+              <tr key={i} style={{ height: "20px" }}>
+                <td className="p-1">{item}</td>
+                <td className="bi p-1" style={{ width: 90 }}>
+                  <i className="bi bi-pencil" title="Edit" onClick={() => editAllergy(i)} style={{ fontSize: 16, cursor: 'pointer' }}></i>
+                  <i className="bi bi-trash3-fill" title="Delete" onClick={() => deleteAllergy(i)} style={{ fontSize: 16, marginLeft: 15, cursor: 'pointer' }}></i>
+                </td>
+              </tr>
+            )) : (<tr style={{ height: "20px", fontSize: '14px' }}>
+              <td colSpan="2">No record available</td>
             </tr>)
             }
           </tbody>
@@ -391,7 +459,7 @@ export default function DoctorConcern({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "report" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, overflowY: 'auto', display: 'block', maxHeight: "130px" }}>
+    <div data-print-key="report" data-print-title="Reports" className={`print-section ${printSection === "report" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, overflowY: 'auto', display: 'block', maxHeight: "130px" }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#8596a8ff", height: "27px" }} >
 
@@ -411,7 +479,7 @@ export default function DoctorConcern({ onRefresh })
 
               <th>Report Name</th>
               <th>View</th>
-              {/* <th className="bi">Edit/Delete</th> */}
+              <th className="bi">Edit/Delete</th>
             </tr>
           </thead>
           <tbody>
@@ -420,10 +488,10 @@ export default function DoctorConcern({ onRefresh })
                 <tr style={{ fontSize: '14px' }} key={i}>
                   <td>{safeValue(item.name)}</td>
                   <td><a target="blank" href={`${serverURL}/${item.path}`}>View</a></td>
-                  {/* <td className="bi">
-                    <i className="bi bi-pencil" style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
-                    <i className="bi bi-trash3-fill" style={{ fontSize: 18, marginLeft: 15, fontWeight: 'bolder', cursor: 'pointer' }}></i>
-                  </td> */}
+                  <td className="bi">
+                    <i className="bi bi-pencil" title="Edit" onClick={() => editReport(i)} style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
+                    <i className="bi bi-trash3-fill" title="Delete" onClick={() => deleteReport(i)} style={{ fontSize: 18, marginLeft: 15, fontWeight: 'bolder', cursor: 'pointer' }}></i>
+                  </td>
                 </tr>)
             }) : (<tr>
               <td colSpan="4">No record available</td>

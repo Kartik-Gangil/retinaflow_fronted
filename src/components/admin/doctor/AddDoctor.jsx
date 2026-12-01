@@ -1,5 +1,6 @@
 import Header from "../homepage/Header";
-import { useState, useRef } from "react"
+import { useState, useRef, useContext } from "react"
+import MainContext from "../../../context/MainContext";
 import { currentDate, postData } from "../../../services/FetchNodeAdminServices";
 import Swal from "sweetalert2";
 
@@ -7,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function AddDoctor() {
     const navigate = useNavigate();
+    const { getAllDoctors } = useContext(MainContext);
 
 
     const [name, setName] = useState('');
@@ -62,6 +64,8 @@ export default function AddDoctor() {
                 timer: 2000
             });
             resetData();
+            // the staff list and the booking doctor list read this, so they show the new doctor at once
+            getAllDoctors();
         }
 
         else {

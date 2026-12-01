@@ -217,7 +217,7 @@ export default function PatientHistory({ onRefresh })
     </div>  */}
 
 
-    <div className={`${printSection === "medicines" ? "printable" : ""} table-responsive mb-3`}>
+    <div data-print-key="medicines" data-print-title="Medicines" className={`print-section ${printSection === "medicines" ? "printable" : ""} table-responsive mb-3`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c4f3d4ff", height: "27px" }} >
 
@@ -273,7 +273,7 @@ export default function PatientHistory({ onRefresh })
 
 
 
-    <div className={`print-section vision-section ${printSection === "vision" ? "printable" : ""}`}>
+    <div data-print-key="vision" data-print-title="Vision" className={`print-section vision-section ${printSection === "vision" ? "printable" : ""}`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#d5ddfaff", height: "27px" }} >
 
@@ -382,7 +382,7 @@ export default function PatientHistory({ onRefresh })
     </div>
 
 
-    <div className={`print-section ${printSection === "refraction" ? "printable" : ""}`}>
+    <div data-print-key="refraction" data-print-title="Refraction" className={`print-section ${printSection === "refraction" ? "printable" : ""}`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#af89f1ff", height: "27px" }} >
 
@@ -499,7 +499,7 @@ export default function PatientHistory({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "surgery" ? "printable" : ""}`}>
+    <div data-print-key="surgery" data-print-title="Surgery" className={`print-section ${printSection === "surgery" ? "printable" : ""}`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c4f3d4ff", height: "27px" }} >
         <h3 className="fs-6 fw-bold m-0">Surgery</h3>

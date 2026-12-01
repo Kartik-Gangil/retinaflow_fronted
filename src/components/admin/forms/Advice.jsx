@@ -14,18 +14,12 @@ export default function Advice({ stat, onClose, onRefresh , index})
 
 
     useEffect(() => {
-        if (stat === 'advise') {
-            // console.log(Advise[0])
-            setDetails(Advise[index]?.message|| Advise[0]?.message);
-            setType(Advise[index]?.type|| Advise[0]?.type);
-            setid(Advise[index]?.id|| Advise[0]?.id);
-        }
-        else if (stat === 'Investigation') {
-            // console.log(treatment)
-            setDetails(treatment[index]?.message || treatment[0]?.message);
-            setType(treatment[index]?.type || treatment[0]?.type);
-            setid(treatment[index]?.id || treatment[0]?.id);
-        }
+        // index = the row being edited; without one, start from the latest entry
+        const list = stat === 'advise' ? Advise : stat === 'Investigation' ? treatment : [];
+        const row = (index !== null && index !== undefined && list[index]) ? list[index] : list[0];
+        setDetails(row?.message ?? '');
+        setType(row?.type ?? '');
+        setid(row?.id);
     }, [])
 
 
@@ -38,6 +32,10 @@ export default function Advice({ stat, onClose, onRefresh , index})
     }
 
     const Edit = async () => {
+        if (!id) {
+            Swal.fire({ icon: 'warning', title: 'Nothing to edit yet', text: 'Use Submit to add the first entry.' });
+            return;
+        }
         const formData = new FormData()
         formData.append('type', type);
         formData.append('message', details);

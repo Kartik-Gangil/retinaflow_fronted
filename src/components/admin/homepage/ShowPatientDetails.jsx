@@ -4,6 +4,7 @@ import MainContext from '../../../context/MainContext'
 import { useEffect } from 'react'
 import { putData } from '../../../services/FetchNodeAdminServices';
 import Swal from 'sweetalert2';
+import useLiveData from '../../../hooks/useLiveData';
 
 export default function ShowPatientDetails() 
 {
@@ -23,6 +24,9 @@ export default function ShowPatientDetails()
     getAllPatients()
   }, [])
 
+  // new registrations and edits from any desk show up without a refresh
+  useLiveData("patients", getAllPatients)
+
 
 
   const handleUpdateData = (patient) => {
@@ -38,7 +42,6 @@ export default function ShowPatientDetails()
   const handleClose = () => setShowModal(false)
 
   const handleSave = async () => {
-    console.log("Updated Patient:", selectedPatient)
     try {
 
       const result = await putData(
@@ -53,6 +56,7 @@ export default function ShowPatientDetails()
           showConfirmButton: false,
           timer: 2000,
         });
+        getAllPatients();
       } else {
         Swal.fire({
           position: "top-end",
