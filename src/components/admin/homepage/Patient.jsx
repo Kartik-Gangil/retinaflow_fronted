@@ -160,7 +160,7 @@ export default function Patient({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "treatment" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, overflowY: 'auto', display: 'block' }}>
+    <div data-print-key="treatment" data-print-title="Investigation" className={`print-section ${printSection === "treatment" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, overflowY: 'auto', display: 'block' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#f2b4b4ff", height: "27px" }} >
 
@@ -191,7 +191,7 @@ export default function Patient({ onRefresh })
                   <td>{ safeValue(item.type) }</td>
                   <td>{ safeValue(item.message) }</td>
                   <td className="bi">
-                    <i className="bi bi-pencil" onClick={() => openDialog("Treatment", item.id)} style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
+                    <i className="bi bi-pencil" onClick={() => openDialog("Investigation", i)} style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
                     <i className="bi bi-trash3-fill" onClick={() =>{ deleteTreatment(item.id).then(() => onRefresh())}} style={{ fontSize: 18, marginLeft: 15, fontWeight: 'bolder', cursor: 'pointer' }}></i>
                   </td>
                 </tr>)
@@ -203,7 +203,7 @@ export default function Patient({ onRefresh })
       </div>
     </div>
 
-    <div className={`print-section ${printSection === "advice" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10 }}>
+    <div data-print-key="advice" data-print-title="Advice given" className={`print-section ${printSection === "advice" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10 }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#d9e1e9ff", height: "27px" }} >
 
@@ -234,7 +234,7 @@ export default function Patient({ onRefresh })
                   <td>{ safeValue(item.type) }</td>
                   <td>{ safeValue(item.message) }</td>
                   <td className="bi">
-                    <i className="bi bi-pencil" onClick={() => openDialog("Advice", item.id)} style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
+                    <i className="bi bi-pencil" onClick={() => openDialog("Advice", i)} style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
                     <i className="bi bi-trash3-fill" onClick={() => {deleteAdvise(item.id).then(() => onRefresh())}} style={{ fontSize: 18, marginLeft: 15, fontWeight: 'bolder', cursor: 'pointer' }}></i>
                   </td>
                 </tr>)
@@ -247,7 +247,7 @@ export default function Patient({ onRefresh })
     </div>
 
 
-<div className={`print-section ${printSection === "anterior" ? "printable" : ""}`}>
+<div data-print-key="anterior" data-print-title="Anterior" className={`print-section ${printSection === "anterior" ? "printable" : ""}`}>
 
     <div className={` d-flex justify-content-between align-items-center w-100 mb-2 px-3`} style={{ background: "#ecc99aff", height: "27px" }} >
       <h3 className="fs-6 fw-bold m-0">Anterior</h3>
@@ -415,7 +415,7 @@ export default function Patient({ onRefresh })
 </div>
 
 
-<div className={`print-section ${printSection === "posterior" ? "printable" : ""}`}>
+<div data-print-key="posterior" data-print-title="Posterior" className={`print-section ${printSection === "posterior" ? "printable" : ""}`}>
 
     <div className={`d-flex justify-content-between align-items-center w-100 mb-2 px-3`} style={{ background: "#d4a7deff", height: "27px" }}>
       

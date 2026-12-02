@@ -32,6 +32,12 @@ export default function ShowProduct()
             Show Medicine
         </div>
 
+        <div className="d-flex justify-content-end my-2">
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => navigate('/addproduct')}>
+                <i className="bi bi-plus-lg me-1"></i> Add Medicine
+            </button>
+        </div>
+
          <div className="table-responsive">
            <table className="table table-bordered table-sm">
             <thead className="table-secondary">
@@ -62,7 +68,7 @@ export default function ShowProduct()
             )
               : (
                 <tr>
-                  <td colSpan="3" className="text-center">
+                  <td colSpan="4" className="text-center">
                     No Data Available
                   </td>
                 </tr>

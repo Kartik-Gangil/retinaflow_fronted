@@ -4,6 +4,7 @@ import MainContext from '../../../context/MainContext'
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import InfiniteScroll from 'react-infinite-scroll-component'
+import useLiveData from '../../../hooks/useLiveData'
 // import TextSearchbar from '../homepage/TextSearchbar'
 
 export default function ShowAllAppoint() 
@@ -27,6 +28,16 @@ export default function ShowAllAppoint()
     const navigate = useNavigate();
     const [hasMore, setHasMore] = useState(true);
     const [page, setPage] = useState(1);
+
+    // reload the pages on screen when appointments change elsewhere
+    useLiveData(["appointments", "patients"], async () => {
+        const pages = Math.max(page, 1);
+        const results = await Promise.all(Array.from({ length: pages }, (_, k) =>
+            searchKey ? AppointmentSearch(searchKey, k + 1) : getAllAppointments(k + 1, city)));
+        const seen = new Set();
+        setallAppointments(results.flatMap((r) => r?.data || []).filter((r) => (seen.has(r.id) ? false : seen.add(r.id))));
+        setHasMore(pages < (results[results.length - 1]?.totalPages || 0));
+    });
 
     const fetchMoreData = async (searchKey) => {
         // console.log('hitt')

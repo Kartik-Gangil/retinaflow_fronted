@@ -30,6 +30,12 @@ export default function ShowCompany()
             Show Company
         </div>
 
+        <div className="d-flex justify-content-end my-2">
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => navigate('/addcompany')}>
+                <i className="bi bi-building-add me-1"></i> Add Company
+            </button>
+        </div>
+
          <div className="table-responsive">
            <table className="table table-bordered table-sm">
             <thead className="table-secondary">
@@ -60,7 +66,7 @@ export default function ShowCompany()
             )
               : (
                 <tr>
-                  <td colSpan="3" className="text-center">
+                  <td colSpan="4" className="text-center">
                     No Data Available
                   </td>
                 </tr>

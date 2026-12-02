@@ -112,3 +112,38 @@
     margin: 8mm;
   }
 }
+
+/* ---------- Print several tables at once (Dashboard "Print" button) ---------- */
+.rf-print-stack {
+  display: none;
+}
+
+@media print {
+  body.rf-print-multi #root {
+    display: none !important;
+  }
+
+  body.rf-print-multi .rf-print-stack {
+    display: block !important;
+  }
+
+  body.rf-print-multi .rf-print-stack,
+  body.rf-print-multi .rf-print-stack * {
+    visibility: visible !important;
+  }
+
+  .rf-print-stack .print-only {
+    display: block !important;
+    position: static !important;
+  }
+
+  .rf-print-stack .rf-print-block {
+    position: static !important;
+    margin-bottom: 14px;
+  }
+
+  .rf-print-stack .noPrint,
+  .rf-print-stack .nav-tabs {
+    display: none !important;
+  }
+}

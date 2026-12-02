@@ -232,7 +232,7 @@ export default function AddCompany()
           </div>
 
           <div className="col-lg-6" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <button type="button" className="btn btn-primary">Delete</button>
+            <button onClick={handleDelete} type="button" className="btn btn-primary">Delete</button>
           </div>
 
         </div> :

@@ -6,6 +6,7 @@ import Swal from "sweetalert2";
 import { useContext } from "react";
 import MainContext from "../../../context/MainContext";
 import { useEffect } from "react";
+import useLiveData from "../../../hooks/useLiveData";
 
 // eske andr handle submit ka function bna de jo add doctor krne k liye ho or doctordialog mai edit button and delete button condational render krvnae hai mtlb agr doctor id hai to edit or delete show krna hai agr nhi hai to add doctor ka button show krna hai
 
@@ -17,6 +18,9 @@ export default function DisplayDoctor()
   useEffect(() => {
     getAllDoctors();
   }, [])
+
+  // staff changes come from another service with no push, so reload when the tab regains focus
+  useLiveData("doctors", getAllDoctors, { socket: false });
 
   const navigate = useNavigate();
   const [showDialog, setShowDialog] = useState(false);
@@ -80,7 +84,14 @@ export default function DisplayDoctor()
             <div className="row">
               <div className="col-lg-6 col-xs-12 mb-3">
                 <label className="form-label fw-bold ms-3">Designation</label>
-                <input value={designation} onChange={(e) => setDesignation(e.target.value)} type="text" className="form-control" placeholder="Enter Designation Name" />
+                <select value={designation || ""} onChange={(e) => setDesignation(e.target.value)} className="form-select">
+                  <option value="Doctor">Doctor</option>
+                  <option value="CONSULTANT">Consultant</option>
+                  <option value="Admin">Admin</option>
+                  <option value="Front_Desk">Front Desk</option>
+                  <option value="Receptionist">Receptionist</option>
+                  <option value="Developer">Developer</option>
+                </select>
               </div>
 
               <div className="col-lg-6 col-xs-12 mb-3">
@@ -159,6 +170,7 @@ export default function DisplayDoctor()
     }
 
     const response = await putData(`doctor/api/v1/${id}`, body);
+
     if (response.status) {
       Swal.fire({
         position: "top-end",
@@ -167,6 +179,7 @@ export default function DisplayDoctor()
         showConfirmButton: false,
         timer: 2000
       });
+      closeDailog();
     }
 
     else {
@@ -179,7 +192,7 @@ export default function DisplayDoctor()
       });
     }
 
-    getAllDoctors();
+    await getAllDoctors();
 
   }
 
@@ -213,6 +226,8 @@ export default function DisplayDoctor()
         showConfirmButton: false,
         timer: 2000
       });
+      closeDailog();
+      getAllDoctors();
     }
     else {
       Swal.fire({
@@ -238,13 +253,12 @@ export default function DisplayDoctor()
           <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: 720, width: "92%", minHeight: 100 }} >
             <div className="modal-content" style={{ minHeight: 400, height: 'auto', width: 820 }}>
               <div className="modal-header h4">
-                Add Doctor
+                Update Doctor
                 <button type="button" className="btn-close" onClick={closeDailog}></button>
               </div>
 
               <div className="modal-body">
-                {/* {DoctorForm()} */}
-                <DoctorForm />
+                {DoctorForm()}
               </div>
 
             </div>
@@ -298,7 +312,7 @@ export default function DisplayDoctor()
                   <td className="text-center">{item.State}</td>
                   <td className="text-center">{item.City} </td>
                   <td className="text-center">
-                    <button onClick={() => openDailog(item)} className="bg-warning px-3 text-uppercase text-white rounded border border-0" data-bs-toggle="modal" data-bs-target="#exampleModal">Update</button>
+                    <button onClick={() => openDailog(item)} className="bg-warning px-3 text-uppercase text-white rounded border border-0">Update</button>
                   </td>
                 </tr>
                 )
