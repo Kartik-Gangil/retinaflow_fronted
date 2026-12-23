@@ -134,6 +134,7 @@ export default function ShowAllAppoint()
                                 <th className="text-center">Date</th>
                                 <th className="text-center">Time</th>
                                 <th className="text-center">Contact</th>
+                                <th className="text-center">Fee (₹)</th>
                                 <th className="text-center">Action</th>
                             </tr>
                         </thead>
@@ -160,13 +161,19 @@ export default function ShowAllAppoint()
                                             <td className="text-center">{item?.Time}</td>
                                             <td className="text-center">{item?.patient?.Phone}</td>
                                             <td className="text-center">
+                                                <div className="fw-semibold">₹{Number(item?.fee || 0).toFixed(0)}</div>
+                                                <span className={`badge ${item?.paymentStatus === 'Paid' ? 'bg-success' : item?.paymentStatus === 'Waived' ? 'bg-secondary' : 'bg-warning text-dark'}`} style={{ fontSize: '0.68rem' }}>
+                                                    {item?.paymentStatus || 'Paid'}{item?.paymentMode && item?.paymentStatus !== 'Waived' ? ` · ${item.paymentMode}` : ''}
+                                                </span>
+                                            </td>
+                                            <td className="text-center">
                                                 <button onClick={() => navigate(`/dashboard/${item.P_id}/${item.id}`)} className="bg-primary px-3 text-uppercase text-white rounded border border-0">View</button>
                                             </td>
                                         </tr>)
                                 })
                                 : (
                                     <tr >
-                                        <td colSpan="10" className="text-center">No Data Found</td>
+                                        <td colSpan="11" className="text-center">No Data Found</td>
                                     </tr>
                                 )
                             }
