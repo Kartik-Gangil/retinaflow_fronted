@@ -25,8 +25,9 @@ export default function Bill()
     setCompanyName(bill.supplierId || "");
     setBillNo(bill.invoiceNo || "");
     setDate(bill.invoiceDate ? bill.invoiceDate.slice(0, 10) : "");
-    setDiscount(bill.discount || 0);
-    setBillId(bill.items[0].billId)
+    setDiscountType('flat');
+    setDiscountValue(bill.discount || 0);
+    setBillId(bill.items?.[0]?.billId || bill.id || '')
 
 
     if (bill.items?.length > 0) {
@@ -65,7 +66,8 @@ export default function Bill()
   const [sgstPay, setSgstPay] = useState(0);
   const [CgstPay, setCgstPay] = useState(0);
   const [round, setRound] = useState(0);
-  const [discount, setDiscount] = useState(0);
+  const [discountType, setDiscountType] = useState('flat');
+  const [discountValue, setDiscountValue] = useState(0);
   // const [totalAmount,setTotalAmount]=useState(0);
 
   const GST_SLABS = [0, 5, 12, 18, 28];
@@ -118,7 +120,20 @@ export default function Bill()
 
   const totalGst = useMemo(() => {
     return calculatedGST.reduce((sum, slab) => sum + slab.totalGst, 0);
-  }, [calculatedGST])
+  }, [calculatedGST]);
+
+  const discountAmount = useMemo(() => {
+    const val = Math.max(0, Number(discountValue) || 0);
+    const raw = discountType === 'percent' ? (totalAmount * Math.min(val, 100)) / 100 : val;
+    return Number(Math.min(raw, totalAmount).toFixed(2));
+  }, [discountType, discountValue, totalAmount]);
+
+  const afterDiscount = useMemo(() => {
+    return Math.max(0, Number((totalAmount - discountAmount).toFixed(2)));
+  }, [totalAmount, discountAmount]);
+
+  const netAmount = useMemo(() => Math.round(afterDiscount), [afterDiscount]);
+  const roundOffAmount = useMemo(() => Number((netAmount - afterDiscount).toFixed(2)), [netAmount, afterDiscount]);
 
   useEffect(() => {
     getAllCompany();
@@ -136,7 +151,16 @@ export default function Bill()
 
   // Check row complete
   const isRowComplete = (row) => {
-    return row.pack && row.batchNo && row.expiryDate && row.quantity && row.freeQty && row.mrp && row.purchaseRate && row.gstPercent;
+    return (
+      row.productId &&
+      row.productId !== "Select Product Name" &&
+      String(row.batchNo || "").trim() &&
+      row.expiryDate &&
+      Number(row.quantity) > 0 &&
+      row.mrp !== "" &&
+      row.purchaseRate !== "" &&
+      row.gstPercent !== ""
+    );
   };
 
 
@@ -188,9 +212,11 @@ export default function Bill()
       invoiceNo: billNo,
       type: type,
       invoiceDate: new Date(date),
-      items: filteredItems,
-      roundOff: Math.ceil(totalAmount),
-      discount: discount,
+      items: filteredItems.map((row) => ({ ...row, freeQty: row.freeQty === "" ? 0 : row.freeQty })),
+      roundOff: roundOffAmount,
+      discount: discountAmount,
+      discountType,
+      discountValue: Number(discountValue) || 0,
     };
 
     try {
@@ -231,9 +257,11 @@ export default function Bill()
       invoiceNo: billNo,
       // type: type,
       invoiceDate: new Date(date),
-      items: filteredItems,
-      roundOff: Math.ceil(totalAmount),
-      discount: discount,
+      items: filteredItems.map((row) => ({ ...row, freeQty: row.freeQty === "" ? 0 : row.freeQty })),
+      roundOff: roundOffAmount,
+      discount: discountAmount,
+      discountType,
+      discountValue: Number(discountValue) || 0,
     };
 
     try {
@@ -295,7 +323,11 @@ export default function Bill()
 
 
   function resetData() {
-    setItems([emptyRow])
+    setItems([emptyRow]);
+    setDiscountValue(0);
+    setDiscountType('flat');
+    setBillNo('');
+    setDate('');
   }
 
 
@@ -466,16 +498,43 @@ export default function Bill()
               <input value={totalGst / 2} disabled type="text" className="form-control form-control-sm" style={{ width: '150px' }} />
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-              <b>ROUND OFF:</b>
-              <input value={Math.ceil(totalAmount) - totalAmount} disabled type="text" className="form-control form-control-sm" style={{ width: '150px', marginLeft: '17px' }} />
+              <b>SUBTOTAL:</b>
+              <input value={totalAmount.toFixed(2)} disabled type="text" className="form-control form-control-sm" style={{ width: '150px', marginLeft: '24px' }} />
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
               <b>Discount:</b>
-              <input value={discount} disabled type="text" className="form-control form-control-sm" style={{ width: '150px', marginLeft: '40px' }} />
+              <div className="input-group input-group-sm" style={{ width: '190px', marginLeft: '24px' }}>
+                <input
+                  type="number"
+                  min="0"
+                  max={discountType === 'percent' ? 100 : totalAmount}
+                  step="0.01"
+                  value={discountValue}
+                  onChange={(e) => setDiscountValue(e.target.value)}
+                  className="form-control"
+                />
+                <button
+                  type="button"
+                  className={`btn ${discountType === 'flat' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                  onClick={() => setDiscountType('flat')}
+                >₹</button>
+                <button
+                  type="button"
+                  className={`btn ${discountType === 'percent' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                  onClick={() => setDiscountType('percent')}
+                >%</button>
+              </div>
+            </div>
+            <div className="text-muted small text-end mb-2">
+              Discount applied: -₹{discountAmount.toFixed(2)}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+              <b>ROUND OFF:</b>
+              <input value={roundOffAmount.toFixed(2)} disabled type="text" className="form-control form-control-sm" style={{ width: '150px', marginLeft: '17px' }} />
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <h3 style={{ margin: 0 }}>TOTAL: ₹</h3>
-              <input value={totalAmount} disabled type="text" className="form-control form-control-sm" style={{ width: '150px', marginLeft: '6px' }} />
+              <h3 style={{ margin: 0 }}>NET TOTAL: ₹</h3>
+              <input value={netAmount.toFixed(2)} disabled type="text" className="form-control form-control-sm fw-bold" style={{ width: '150px', marginLeft: '6px' }} />
             </div>
           </div>
 
@@ -578,5 +637,3 @@ export default function Bill()
       </div>
       
       */}
-
-
