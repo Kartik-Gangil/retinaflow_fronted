@@ -205,6 +205,9 @@ export default function BookAppoint({ onRefresh, close }) {
     const [time, setTime] = useState(
         new Date().toLocaleTimeString('en-IN', { hour12: false, hour: '2-digit', minute: '2-digit' })
     );
+    const [fee, setFee] = useState('');
+    const [paymentMode, setPaymentMode] = useState('Cash');
+    const [paymentStatus, setPaymentStatus] = useState('Paid');
 
     useEffect(() => {
         getAllPatients();
@@ -217,6 +220,9 @@ export default function BookAppoint({ onRefresh, close }) {
         setDoctor('');
         setDate('');
         setTime('');
+        setFee('');
+        setPaymentMode('Cash');
+        setPaymentStatus('Paid');
     }
 
     function formatTo12Hour(time) {
@@ -234,11 +240,15 @@ export default function BookAppoint({ onRefresh, close }) {
         if (!date) { Swal.fire({ icon: "warning", title: "Please select a date" }); return; }
         if (!time) { Swal.fire({ icon: "warning", title: "Please select a time" }); return; }
 
+        const parsedFee = paymentStatus === 'Waived' ? 0 : Math.max(0, Number(fee) || 0);
         const formDataObj = {
             P_id: patient,
             D_id: doctor,
             date: new Date(date).toISOString(),
             time: formatTo12Hour(time),
+            fee: parsedFee,
+            paymentMode: paymentStatus === 'Waived' ? null : paymentMode,
+            paymentStatus,
         };
 
         const result = await postData('patient/v1/appointment/createAppointment', formDataObj);
@@ -331,6 +341,48 @@ export default function BookAppoint({ onRefresh, close }) {
                             value={time}
                             onChange={(e) => setTime(e.target.value)}
                         />
+                    </div>
+                </div>
+
+                {/* Consultation Fee & Payment */}
+                <div className="row mb-10 mt-2">
+                    <div className="col-4">
+                        <label style={{ fontSize: 15, color: '#000', margin: 5 }}>Fee (₹)</label>
+                        <input
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="0"
+                            className="form-control"
+                            disabled={paymentStatus === 'Waived'}
+                            value={paymentStatus === 'Waived' ? 0 : fee}
+                            onChange={(e) => setFee(e.target.value)}
+                        />
+                    </div>
+                    <div className="col-4">
+                        <label style={{ fontSize: 15, color: '#000', margin: 5 }}>Payment Mode</label>
+                        <select
+                            className="form-select"
+                            disabled={paymentStatus === 'Waived'}
+                            value={paymentMode}
+                            onChange={(e) => setPaymentMode(e.target.value)}
+                        >
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Card">Card</option>
+                        </select>
+                    </div>
+                    <div className="col-4">
+                        <label style={{ fontSize: 15, color: '#000', margin: 5 }}>Status</label>
+                        <select
+                            className="form-select"
+                            value={paymentStatus}
+                            onChange={(e) => setPaymentStatus(e.target.value)}
+                        >
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Waived">Waived</option>
+                        </select>
                     </div>
                 </div>
 

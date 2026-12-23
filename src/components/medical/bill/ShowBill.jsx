@@ -76,24 +76,36 @@ export default function ShowBill()
 
                 const Company_Name=supplier?.find(s => s.id == item.supplierId)?.name || item.supplierId  //company ka name nikal liya h
                 const firstItem = item.items?.[0] || {};  // array k anger array h
-                const Product_Name = product?.find(p => p.id == firstItem.productId)?.name|| firstItem.productId;
+                const Product_Name = product?.find(p => p.id == firstItem.productId)?.name || firstItem.product?.name || firstItem.productId;
+                const expDateStr = firstItem.expiryDate ? firstItem.expiryDate.slice(0, 10) : "";
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const expDate = firstItem.expiryDate ? new Date(firstItem.expiryDate) : null;
+                const daysLeft = expDate ? Math.ceil((expDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)) : null;
+                const isExpired = daysLeft !== null && daysLeft < 0;
+                const isSoon = daysLeft !== null && daysLeft >= 0 && daysLeft <= 60;
+                const extraItems = (item.items?.length || 0) > 1 ? ` (+${item.items.length - 1} more)` : "";
 
-                return (<tr key={i}>
+                return (<tr key={i} className={isExpired ? "table-danger" : isSoon ? "table-warning" : ""}>
                   
 
                   <td className="text-center">{i + 1}</td>
-                  <td className="text-center"> {Company_Name}</td>
+                  <td className="text-center">{Company_Name}</td>
                   <td className="text-center">{item.invoiceNo}</td>
-                  <td className="text-center">{Product_Name} {firstItem.product.packing}</td>
-                  <td className="text-center">{item.invoiceDate ? item.invoiceDate.slice(0, 10) : ""}</td>
+                  <td className="text-center">{Product_Name} {firstItem.product?.packing || ""}{extraItems}</td>
+                  <td className="text-center">
+                    {expDateStr}
+                    {isExpired && <span className="badge bg-danger ms-1">Expired</span>}
+                    {isSoon && <span className="badge bg-warning text-dark ms-1">{daysLeft}d left</span>}
+                  </td>
                   <td className="text-center">{firstItem.quantity}</td>
                   <td className="text-center">{firstItem.mrp}</td>
-                  <td className="text-center">{item.totalGST}</td>
-                  <td className="text-center">{item.taxableAmount}</td>
-                  <td className="text-center">{item.sgstPayable}</td>
-                  <td className="text-center">{item.cgstPayable}</td>
-                  <td className="text-center">{item.discount}</td>
-                  <td className="text-center">{item.totalAmount}</td>
+                  <td className="text-center">{Number(item.totalGST || 0).toFixed(2)}</td>
+                  <td className="text-center">{Number(item.taxableAmount || 0).toFixed(2)}</td>
+                  <td className="text-center">{Number(item.sgstPayable || 0).toFixed(2)}</td>
+                  <td className="text-center">{Number(item.cgstPayable || 0).toFixed(2)}</td>
+                  <td className="text-center text-success fw-semibold">₹{Number(item.discount || 0).toFixed(2)}</td>
+                  <td className="text-center fw-bold">₹{Number(item.netAmount ?? item.totalAmount ?? 0).toFixed(2)}</td>
 
                   <td className="text-center">
                     <button onClick={()=>handleNavigateData(item)} className="bg-warning px-3 text-uppercase text-white rounded border border-0">Update</button>
