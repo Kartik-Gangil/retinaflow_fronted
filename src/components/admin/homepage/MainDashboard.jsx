@@ -15,6 +15,7 @@ export default function MainDashboard()
   const [deptCounts, setDeptCounts] = useState({});
   const [hasMore, setHasMore] = useState();
   const [allTodayAppointments, setallTodayAppointments] = useState([]);
+  const [todayFeesCollected, setTodayFeesCollected] = useState(0);
   const [page, setPage] = useState(1);
   const [city, setCity] = useState("Select-Branch")
   const socketURL = import.meta.env.VITE_socketURL || "http://localhost:8001/"
@@ -32,6 +33,7 @@ export default function MainDashboard()
     async function loadFirstPage() {
       const res = await getAllTodayAppointments(1, city);
       setallTodayAppointments(res?.data || []);
+      setTodayFeesCollected(Number(res?.totalFeesCollected || 0));
       setHasMore(1 < (res?.totalPages || 0));
       setPage(1);
     }
@@ -82,6 +84,9 @@ export default function MainDashboard()
     const rows = results.flatMap((r) => r?.data || []);
     const seen = new Set();
     setallTodayAppointments(rows.filter((r) => (seen.has(r.id) ? false : seen.add(r.id))));
+    if (results[0]?.totalFeesCollected !== undefined) {
+      setTodayFeesCollected(Number(results[0].totalFeesCollected || 0));
+    }
     const totalPages = results[results.length - 1]?.totalPages || 0;
     setHasMore(pages < totalPages);
     getAppointmentCount().then((data) => data?.count && setDeptCounts(data.count)).catch(() => {});
@@ -109,6 +114,7 @@ export default function MainDashboard()
 
     const res = await getAllTodayAppointments(1, city);
     setallTodayAppointments(res?.data || []);
+    setTodayFeesCollected(Number(res?.totalFeesCollected || 0));
     setHasMore(1 < (res?.totalPages || 0));
 
     closeDialog(); // 🔥 close modal
@@ -236,7 +242,13 @@ export default function MainDashboard()
       <div className="rf-panel-header">
         <div>
           <h2 className="rf-panel-title">Today&apos;s appointments</h2>
-          <div className="text-muted small">{allTodayAppointments.length} patient{allTodayAppointments.length === 1 ? "" : "s"} in queue</div>
+          <div className="text-muted small">
+            {allTodayAppointments.length} patient{allTodayAppointments.length === 1 ? "" : "s"} in queue
+            {" · "}
+            <span className="badge bg-success-subtle text-success border border-success-subtle">
+              Fees collected: ₹{todayFeesCollected.toFixed(2)}
+            </span>
+          </div>
         </div>
         <button className="btn btn-light btn-sm" onClick={refreshDashboard}>
           <i className="bi bi-arrow-clockwise me-1"></i> Refresh
@@ -262,6 +274,7 @@ export default function MainDashboard()
                 <th>Sex / Age</th>
                 <th>Time</th>
                 <th>Contact</th>
+                <th>Fee (₹)</th>
                 <th>Appointment</th>
                 <th style={{ width: 190 }}>Department</th>
                 <th className="text-end">Action</th>
@@ -290,6 +303,17 @@ export default function MainDashboard()
                       <td>{item?.patient?.Gender} · {item?.patient?.Age}</td>
                       <td>{item?.Time}</td>
                       <td>{item?.patient?.Phone}</td>
+                      <td>
+                        <div className="fw-semibold">₹{Number(item?.fee || 0).toFixed(0)}</div>
+                        <div className="d-flex gap-1 align-items-center mt-1">
+                          <span className={`badge ${item?.paymentStatus === 'Paid' ? 'bg-success' : item?.paymentStatus === 'Waived' ? 'bg-secondary' : 'bg-warning text-dark'}`} style={{ fontSize: '0.68rem' }}>
+                            {item?.paymentStatus || 'Paid'}
+                          </span>
+                          {item?.paymentMode && item?.paymentStatus !== 'Waived' && (
+                            <span className="text-muted" style={{ fontSize: '0.7rem' }}>{item.paymentMode}</span>
+                          )}
+                        </div>
+                      </td>
                       <td><span className="rf-mono">{item?.id?.slice(-8)}</span></td>
                       <td>
                         <select className="form-select form-select-sm" value={item?.status} onChange={e => handleStatusChange(item.id, e.target.value)}>
@@ -315,7 +339,7 @@ export default function MainDashboard()
                 )
                   : (
                     <tr>
-                      <td colSpan="9">
+                      <td colSpan="10">
                         <div className="rf-empty">
                           <i className="bi bi-calendar2-check"></i>
                           No appointments yet today
