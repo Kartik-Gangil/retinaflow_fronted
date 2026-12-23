@@ -19,7 +19,8 @@ export default function CustomerBill()
 
     const bill = editData[0];
 
-    setDiscount(bill.discount || 0);
+    setDiscountType('flat');
+    setDiscountValue(bill.discount || 0);
     setPatientName(bill.Customer_Name || "");
     setPhoneNo(bill.phone || "");
 
@@ -45,6 +46,8 @@ export default function CustomerBill()
   const [patientName, setPatientName] = useState("");
   const [phoneNo, setPhoneNo] = useState("");
   const [subtotal, setSubtotal] = useState(0);
+  const [discountType, setDiscountType] = useState('flat');
+  const [discountValue, setDiscountValue] = useState(0);
   const [discount, setDiscount] = useState(0);
   const [totalAmount, setTotalAmount] = useState(0);
 
@@ -68,6 +71,16 @@ export default function CustomerBill()
     setItems(updated);
   };
 
+  const getAvailableStock = (prod) => {
+    if (!prod?.stocks?.length) return 0;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return prod.stocks.reduce((sum, s) => {
+      const exp = new Date(s.expiryDate);
+      return exp >= today ? sum + Number(s.quantity || 0) : sum;
+    }, 0);
+  };
+
   // Recalculate totals when items or discount change
   useEffect(() => {
     const sum = items.reduce((acc, row) => {
@@ -76,9 +89,12 @@ export default function CustomerBill()
       return acc + q * m;
     }, 0);
     setSubtotal(sum);
-    const disc = Number(discount) || 0;
-    setTotalAmount(Math.max(0, sum - disc));
-  }, [items, discount]);
+    const rawVal = Math.max(0, Number(discountValue) || 0);
+    const computed = discountType === 'percent' ? (sum * Math.min(rawVal, 100)) / 100 : rawVal;
+    const clamped = Number(Math.min(computed, sum).toFixed(2));
+    setDiscount(clamped);
+    setTotalAmount(Number(Math.max(0, sum - clamped).toFixed(2)));
+  }, [items, discountType, discountValue]);
 
   // Check row complete
   const isRowComplete = (row) => {
@@ -114,6 +130,8 @@ export default function CustomerBill()
       amount: subtotal,
       TotalAmount: totalAmount,
       discount: discount,
+      discountType,
+      discountValue: Number(discountValue) || 0,
       items: filteredItems,
     };
 
@@ -125,7 +143,12 @@ export default function CustomerBill()
       // console.log(response);
       if (result?.success) {
         Swal.fire({ icon: "success", title: "Bill Saved Successfully ✅" });
-        setItems([emptyRow]); // reset table
+        setItems([emptyRow]);
+        setPatientName("");
+        setPhoneNo("");
+        setDiscountValue(0);
+        setDiscountType('flat');
+        getAllProduct();
       } else {
         Swal.fire({ icon: "error", title: response.error });
       }
@@ -137,6 +160,10 @@ export default function CustomerBill()
 
   function resetData() {
     setItems([emptyRow]);
+    setPatientName("");
+    setPhoneNo("");
+    setDiscountValue(0);
+    setDiscountType('flat');
   }
 
 
@@ -156,6 +183,8 @@ export default function CustomerBill()
       amount: subtotal,
       TotalAmount: totalAmount,
       discount: discount,
+      discountType,
+      discountValue: Number(discountValue) || 0,
       items: filteredItems,
     };
 
@@ -163,7 +192,7 @@ export default function CustomerBill()
 
       const response = await putData(`medical/api/update/SaleBill/${editData[0].id}`, billData);
       console.log(response)
-      if (response.data.data.success) {
+      if (response?.data?.success || response?.data?.data?.success) {
         Swal.fire({ icon: "success", title: "Bill Updated Successfully ✅" });
         navigate("/showcustomerbill");
       } else {
@@ -299,11 +328,14 @@ export default function CustomerBill()
                             >
                               <option value="">Select Product Name</option>
 
-                              {product?.map((prod) => (
-                                <option key={prod.id} value={prod.id}>
-                                  {prod.name}
-                                </option>
-                              ))}
+                              {product?.map((prod) => {
+                                const avail = getAvailableStock(prod);
+                                return (
+                                  <option key={prod.id} value={prod.id}>
+                                    {prod.name} (Stock: {avail})
+                                  </option>
+                                );
+                              })}
 
                               <option value="Other">Other</option>
                             </select>
@@ -347,7 +379,28 @@ export default function CustomerBill()
               <input value={subtotal.toFixed(2)} readOnly type="text" className="form-control form-control-sm" />
 
               <label className="form-label fw-bold me-2 mb-0" style={{ whiteSpace: "nowrap" }}>Discount:</label>
-              <input type="number" min="0" step="0.01" value={discount} onChange={(e) => setDiscount(e.target.value)} className="form-control form-control-sm" />
+              <div className="input-group input-group-sm mb-1">
+                <input
+                  type="number"
+                  min="0"
+                  max={discountType === 'percent' ? 100 : subtotal}
+                  step="0.01"
+                  value={discountValue}
+                  onChange={(e) => setDiscountValue(e.target.value)}
+                  className="form-control"
+                />
+                <button
+                  type="button"
+                  className={`btn ${discountType === 'flat' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                  onClick={() => setDiscountType('flat')}
+                >₹</button>
+                <button
+                  type="button"
+                  className={`btn ${discountType === 'percent' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                  onClick={() => setDiscountType('percent')}
+                >%</button>
+              </div>
+              <div className="text-muted small mb-1">Applied: -₹{Number(discount || 0).toFixed(2)}</div>
 
               <label className="form-label fw-bold me-2 mb-0" style={{ whiteSpace: "nowrap" }}>
                 Total Amount :
