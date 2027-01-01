@@ -53,6 +53,15 @@ import PrintHeader from "./components/admin/homepage/PrintHeader";
 import AppLayout from "./components/layout/AppLayout";
 
 
+function RequireAuth({ children }) {
+  const token = localStorage.getItem("token");
+  const doctorId = localStorage.getItem("doctorId");
+  if (!token || !doctorId) {
+    return <Navigate to="/" replace />;
+  }
+  return children;
+}
+
 function App() {
 
   return (
@@ -60,33 +69,33 @@ function App() {
       <Router>
         <ContextProvider>
           <Routes>
-            <Route element={<DoctorConcern />} path="/doctorconcern" />
+            <Route element={<RequireAuth><DoctorConcern /></RequireAuth>} path="/doctorconcern" />
             <Route element={<Login />} path="/" />
             <Route element={<Signup />} path="/signup" />
             <Route element={<NewAppoint />} path="/newappoint" />
-            <Route element={<RegistrationFrom />} path="/registrationform" />
-            <Route element={<BookAppoint />} path="/bookappoint" />
-            <Route element={<Complaint />} path="/complaint" />
-            <Route element={<History />} path="/history" />
-            <Route element={<Vision />} path="/vision" />
-            <Route element={<Refraction />} path="/refraction" />
-            <Route element={<Anterior />} path="/anterior" />
-            <Route element={<Posterior />} path="/posterior" />
-            <Route element={<Diagnosis />} path="/diagnosis" />
-            <Route element={<Advice />} path="/advice" />
-            <Route element={<Medicine />} path="/medicine" />
-            <Route element={<Report />} path="/report" />
-            <Route element={<Doctor />} path="/doctor" />
-            <Route element={<Charges />} path="/charge" />
-            <Route element={<Payment />} path="/payment" />
+            <Route element={<RequireAuth><RegistrationFrom /></RequireAuth>} path="/registrationform" />
+            <Route element={<RequireAuth><BookAppoint /></RequireAuth>} path="/bookappoint" />
+            <Route element={<RequireAuth><Complaint /></RequireAuth>} path="/complaint" />
+            <Route element={<RequireAuth><History /></RequireAuth>} path="/history" />
+            <Route element={<RequireAuth><Vision /></RequireAuth>} path="/vision" />
+            <Route element={<RequireAuth><Refraction /></RequireAuth>} path="/refraction" />
+            <Route element={<RequireAuth><Anterior /></RequireAuth>} path="/anterior" />
+            <Route element={<RequireAuth><Posterior /></RequireAuth>} path="/posterior" />
+            <Route element={<RequireAuth><Diagnosis /></RequireAuth>} path="/diagnosis" />
+            <Route element={<RequireAuth><Advice /></RequireAuth>} path="/advice" />
+            <Route element={<RequireAuth><Medicine /></RequireAuth>} path="/medicine" />
+            <Route element={<RequireAuth><Report /></RequireAuth>} path="/report" />
+            <Route element={<RequireAuth><Doctor /></RequireAuth>} path="/doctor" />
+            <Route element={<RequireAuth><Charges /></RequireAuth>} path="/charge" />
+            <Route element={<RequireAuth><Payment /></RequireAuth>} path="/payment" />
             <Route element={<NewAppoint />} path="/Newappoint" />
-            <Route element={<AnteriorIcon />} path="/anterioricon" />
-            <Route element={<PosteriorIcon />} path="/posterioricon" />
-            <Route element={<Patient />} path="/patient" />
-            <Route element={<TextSearchbar />} path="/searchbar" />
-            <Route element={<Medicine1 />} path="/med" />
-            <Route element={<Surgery />} path="/surg" />
-            <Route element={<PrintHeader />} path="/printheader" />
+            <Route element={<RequireAuth><AnteriorIcon /></RequireAuth>} path="/anterioricon" />
+            <Route element={<RequireAuth><PosteriorIcon /></RequireAuth>} path="/posterioricon" />
+            <Route element={<RequireAuth><Patient /></RequireAuth>} path="/patient" />
+            <Route element={<RequireAuth><TextSearchbar /></RequireAuth>} path="/searchbar" />
+            <Route element={<RequireAuth><Medicine1 /></RequireAuth>} path="/med" />
+            <Route element={<RequireAuth><Surgery /></RequireAuth>} path="/surg" />
+            <Route element={<RequireAuth><PrintHeader /></RequireAuth>} path="/printheader" />
             <Route element={<Contact />} path="/contact" />
 
             {/* Authenticated app shell: sidebar + topbar */}

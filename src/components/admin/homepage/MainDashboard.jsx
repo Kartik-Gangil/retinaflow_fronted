@@ -25,8 +25,9 @@ export default function MainDashboard()
 
     getPatientBranch()
 
-    if (!doctorId || doctorId === undefined || doctorId === "") {
+    if (!localStorage.getItem('token') || !doctorId || doctorId === "undefined" || doctorId === "") {
       navigate('/')
+      return;
     }
 
 
@@ -57,7 +58,8 @@ export default function MainDashboard()
     const socket = io(socketURL, {
       withCredentials: true,
       transports: ["websocket"],
-      secure: true,
+      secure: socketURL.startsWith("https"),
+      auth: { token: localStorage.getItem("token") || "" },
     });
     socket.on("connect", () => {
       // console.log("Connected to main service:", socket.id);

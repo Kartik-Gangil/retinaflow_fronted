@@ -9,7 +9,12 @@ let users = 0;
 
 function getSocket() {
   if (!socket) {
-    socket = io(socketURL, { withCredentials: true, transports: ["websocket"], secure: true });
+    socket = io(socketURL, {
+      withCredentials: true,
+      transports: ["websocket"],
+      secure: socketURL.startsWith("https"),
+      auth: { token: localStorage.getItem("token") || "" },
+    });
     socket.on("connect_error", (err) => console.error("Socket Error:", err.message));
   }
   users += 1;

@@ -3,7 +3,8 @@ import Header from "../homepage/Header";
 
 export default function QRCode() {
   // Change this URL to wherever your newappoint page is hosted
-  const url = "http://localhost:5173/newappoint";  
+  const baseUrl = import.meta.env.VITE_APP_URL || window.location.origin;
+  const url = `${baseUrl}/newappoint`;  
 
   return (
     <div style={{backgroundImage:"url('/images/background.png')", backgroundSize: "cover", width:'100%', minHeight: "100vh"}}>
