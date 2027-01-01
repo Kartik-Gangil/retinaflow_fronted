@@ -14,7 +14,8 @@ export default function Login() {
     const token = localStorage.getItem("token");
     const docId = localStorage.getItem("doctorId");
     if (token && docId) {
-      navigate("/maindashboard");
+      const role = localStorage.getItem("designation");
+      navigate(role === "SUPER_ADMIN" ? "/superadmin" : "/maindashboard");
     }
   }, [navigate]);
 
@@ -39,7 +40,10 @@ export default function Login() {
       localStorage.setItem("token", `Bearer ${result.data.token}`);
       localStorage.setItem("doctorId", result.data.id);
       localStorage.setItem("designation", result.data.designation);
-      navigate("/maindashboard");
+      localStorage.setItem("hospitalId", result.data.hospitalId || "");
+      localStorage.setItem("hospitalName", result.data.hospitalName || "");
+      localStorage.setItem("permissions", JSON.stringify(result.data.permissions || []));
+      navigate(result.data.designation === "SUPER_ADMIN" ? "/superadmin" : "/maindashboard");
     } catch (error) {
       console.log(error);
       showError();
