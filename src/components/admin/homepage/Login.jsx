@@ -10,11 +10,13 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [DocId] = useState(localStorage.getItem("doctorId"));
-
   useEffect(() => {
-    if (DocId) navigate("/maindashboard");
-  });
+    const token = localStorage.getItem("token");
+    const docId = localStorage.getItem("doctorId");
+    if (token && docId) {
+      navigate("/maindashboard");
+    }
+  }, [navigate]);
 
   const showError = () =>
     Swal.fire({

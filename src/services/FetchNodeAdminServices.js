@@ -14,7 +14,7 @@ axios.interceptors.request.use((config) => {
 axios.interceptors.response.use((r) => r, (error) => {
       const isLogin = error?.config?.url?.includes('/login');
       if (error?.response?.status === 401 && !isLogin && window.location.pathname !== '/') {
-            localStorage.removeItem('token');
+            ['token', 'doctorId', 'designation', 'branch'].forEach((k) => localStorage.removeItem(k));
             window.location.assign('/');
       }
       return Promise.reject(error);

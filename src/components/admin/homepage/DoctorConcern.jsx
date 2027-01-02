@@ -487,7 +487,7 @@ export default function DoctorConcern({ onRefresh })
               return (
                 <tr style={{ fontSize: '14px' }} key={i}>
                   <td>{safeValue(item.name)}</td>
-                  <td><a target="blank" href={`${serverURL}/${item.path}`}>View</a></td>
+                  <td><a target="_blank" rel="noreferrer" href={`${serverURL}/${item.path}?token=${encodeURIComponent((localStorage.getItem("token") || "").replace(/^Bearer\s+/i, ""))}`}>View</a></td>
                   <td className="bi">
                     <i className="bi bi-pencil" title="Edit" onClick={() => editReport(i)} style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
                     <i className="bi bi-trash3-fill" title="Delete" onClick={() => deleteReport(i)} style={{ fontSize: 18, marginLeft: 15, fontWeight: 'bolder', cursor: 'pointer' }}></i>
