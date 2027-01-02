@@ -13,9 +13,12 @@ axios.interceptors.request.use((config) => {
 });
 axios.interceptors.response.use((r) => r, (error) => {
       const isLogin = error?.config?.url?.includes('/login');
-      if (error?.response?.status === 401 && !isLogin && window.location.pathname !== '/') {
+      const status = error?.response?.status;
+      if (status === 401 && !isLogin) {
             ['token', 'doctorId', 'designation', 'branch', 'hospitalId', 'hospitalName', 'permissions'].forEach((k) => localStorage.removeItem(k));
-            window.location.assign('/');
+            if (window.location.pathname !== '/') {
+                  window.location.assign('/');
+            }
       }
       return Promise.reject(error);
 });
