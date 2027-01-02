@@ -50,6 +50,8 @@ const TITLES = {
   "/showcustomerbill": "Sales bills",
   "/customerbill": "Sales bill",
   "/profilepage": "My profile",
+  "/superadmin": "Super Admin",
+  "/permissions": "Permission Matrix",
   "/contact": "Support",
 };
 
@@ -89,7 +91,7 @@ export default function AppLayout() {
     (item.to === "/maindashboard" && isExam);
 
   const handleLogout = () => {
-    ["token", "doctorId", "designation", "branch"].forEach((k) => localStorage.removeItem(k));
+    ["token", "doctorId", "designation", "branch", "hospitalId", "hospitalName", "permissions"].forEach((k) => localStorage.removeItem(k));
     navigate("/");
   };
 
@@ -111,7 +113,25 @@ export default function AppLayout() {
           </div>
 
           <nav className="rf-nav">
-            {NAV.map((group) => (
+            {role === "SUPER_ADMIN" && (
+              <div>
+                <div className="rf-nav-section">Platform</div>
+                <NavLink to="/superadmin" className={() => `rf-nav-link ${path === "/superadmin" ? "active" : ""}`}>
+                  <i className="bi bi-shield-lock"></i>
+                  <span>Super Admin</span>
+                </NavLink>
+              </div>
+            )}
+            {(role === "Admin" || role === "Developer") && (
+              <div>
+                <div className="rf-nav-section">Access Control</div>
+                <NavLink to="/permissions" className={() => `rf-nav-link ${path === "/permissions" ? "active" : ""}`}>
+                  <i className="bi bi-key"></i>
+                  <span>Permission Matrix</span>
+                </NavLink>
+              </div>
+            )}
+            {role !== "SUPER_ADMIN" && NAV.map((group) => (
               <div key={group.section}>
                 <div className="rf-nav-section">{group.section}</div>
                 {group.items.map((item) => (

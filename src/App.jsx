@@ -51,6 +51,9 @@ import ShowBill from "./components/medical/bill/ShowBill";
 import ShowCustomerBill from "./components/medical/bill/ShowCustomerBill";
 import PrintHeader from "./components/admin/homepage/PrintHeader";
 import AppLayout from "./components/layout/AppLayout";
+import SuperAdminDashboard from "./components/superadmin/SuperAdminDashboard";
+import PermissionMatrix from "./components/admin/permissions/PermissionMatrix";
+import { hasPermission, isHospitalAdmin, isSuperAdmin } from "./constants/permissions";
 
 
 function RequireAuth({ children }) {
@@ -59,6 +62,27 @@ function RequireAuth({ children }) {
   if (!token || !doctorId) {
     return <Navigate to="/" replace />;
   }
+  return children;
+}
+
+function RequireSuperAdmin({ children }) {
+  const token = localStorage.getItem("token");
+  if (!token) return <Navigate to="/" replace />;
+  if (!isSuperAdmin()) return <Navigate to="/maindashboard" replace />;
+  return children;
+}
+
+function RequireHospitalAdmin({ children }) {
+  const token = localStorage.getItem("token");
+  if (!token) return <Navigate to="/" replace />;
+  if (!isHospitalAdmin()) return <Navigate to="/maindashboard" replace />;
+  return children;
+}
+
+function RequirePermission({ permission, children }) {
+  const token = localStorage.getItem("token");
+  if (!token) return <Navigate to="/" replace />;
+  if (!hasPermission(permission)) return <Navigate to="/maindashboard" replace />;
   return children;
 }
 
@@ -102,11 +126,13 @@ function App() {
             <Route element={<AppLayout />}>
               <Route element={<ShowPatientDetails />} path="/ShowPatient" />
               <Route element={<DashBoard />} path="/dashboard/:id/:Aid" />
+              <Route element={<RequireSuperAdmin><SuperAdminDashboard /></RequireSuperAdmin>} path="/superadmin" />
+              <Route element={<RequireHospitalAdmin><PermissionMatrix /></RequireHospitalAdmin>} path="/permissions" />
               <Route element={<MainDashboard />} path="/maindashboard" />
-              <Route element={<AddDoctor />} path="/adddoctor" />
-              <Route element={<DisplayDoctor />} path="/displaydoctor" />
-              <Route element={<UserForm />} path="/userform" />
-              <Route element={<ShowUser />} path="/showuser" />
+              <Route element={<RequirePermission permission="staff.manage"><AddDoctor /></RequirePermission>} path="/adddoctor" />
+              <Route element={<RequirePermission permission="staff.view"><DisplayDoctor /></RequirePermission>} path="/displaydoctor" />
+              <Route element={<RequirePermission permission="staff.manage"><UserForm /></RequirePermission>} path="/userform" />
+              <Route element={<RequirePermission permission="staff.view"><ShowUser /></RequirePermission>} path="/showuser" />
               <Route element={<ProfilePage />} path="/profilepage" />
               <Route element={<ShowAllAppoint />} path="/showallappoint" />
               <Route element={<AddProduct />} path="/addproduct" />
