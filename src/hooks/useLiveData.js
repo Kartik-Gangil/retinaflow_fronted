@@ -15,7 +15,15 @@ function getSocket() {
       secure: socketURL.startsWith("https"),
       auth: { token: localStorage.getItem("token") || "" },
     });
-    socket.on("connect_error", (err) => console.error("Socket Error:", err.message));
+    socket.on("connect_error", (err) => {
+      console.error("Socket Error:", err.message);
+      if (/unauthorized|invalid or expired token/i.test(err?.message || "")) {
+        ["token", "doctorId", "designation", "branch", "hospitalId", "hospitalName", "permissions"].forEach((k) => localStorage.removeItem(k));
+        if (window.location.pathname !== "/") {
+          window.location.assign("/");
+        }
+      }
+    });
   }
   users += 1;
   return socket;
